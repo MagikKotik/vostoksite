@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rôdeuse Sagittaire · Flèche de foudre — guide débutant PoE2 1.0</title>
+<meta name="claude:search" content="Guide de build Path of Exile 2 version 1.0 pour débutant : Rôdeuse Sagittaire Flèche de foudre, en français. Onglets par phase de campagne avec compétences, équipement, arbre de passifs interactif et listes à cocher, mécaniques du jeu et lexique."><link rel="stylesheet" href="arbre/tree-widget.css">
+<style>
+:root{
+  --bg:#0c0b09;--panel:#15120e;--panel2:#1c1813;--line:#3a3226;--text:#d9d1c0;--dim:#9c917c;
+  --gold:#c9a45c;--gold2:#8a7040;--title:#f0dfb5;--green:#6fd08c;--amber:#e0b34a;--purple:#b07cf0;
+  --red:#e0705a;--blue:#7fb2e0;--minion:#8fd19b;--bolt:#9cc8ff;--skill:#ff9b78;--spirit:#8fbbe8;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--gold)}
+b{color:var(--title);font-weight:600}
+h2{font:600 1.35rem Georgia,serif;color:var(--title);margin:22px 0 8px}
+h3{font:600 1.05rem "Segoe UI",sans-serif;color:var(--gold);margin:20px 0 8px;letter-spacing:.02em}
+h4{margin:14px 0 4px;color:var(--title);font-size:.95rem}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.sub{color:var(--dim);font-size:.9rem}
+
+/* Bandeau */
+.hero{position:relative;height:300px;background:#000 url(img/hero.jpg) center 30%/cover;border-bottom:1px solid var(--gold2)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0b09f2 0%,#0c0b09b0 45%,#0c0b0920 75%),linear-gradient(0deg,#0c0b09 0%,#0c0b0900 40%)}
+.hero .in{position:absolute;z-index:1;left:26px;bottom:22px;max-width:560px}
+.hero .kick{font:600 .78rem "Segoe UI";letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font:600 2rem/1.15 Georgia,serif;color:var(--title);margin:6px 0 8px;text-shadow:0 2px 12px #000}
+.hero p{color:#d6ccb6;font-size:.95rem;margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:600 .75rem "Segoe UI";padding:3px 9px;border-radius:20px;border:1px solid var(--gold2);color:var(--title);background:#0009}
+.tag.g{border-color:#3f7a52;color:#9fe0b2}
+
+/* Onglets */
+nav.main{position:sticky;top:0;z-index:20;display:flex;background:#0f0d0a;border-bottom:1px solid var(--line)}
+nav.main button{flex:1;padding:12px 6px 10px;font:600 .9rem "Segoe UI";color:var(--dim);background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+nav.main button small{display:block;font-weight:400;font-size:.72rem;color:#7b715f}
+nav.main button.on{color:var(--title);border-bottom-color:var(--gold);background:#1a1611}
+nav.main button:hover{color:var(--title)}
+nav.subt{position:sticky;top:57px;z-index:19;display:flex;gap:4px;padding:8px 14px;background:var(--bg);border-bottom:1px solid #2a241b}
+nav.subt button{padding:6px 14px;font:600 .85rem "Segoe UI";color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+nav.subt button.on{background:var(--gold);color:#15120e;border-color:var(--gold)}
+.panel{display:none}.panel.on{display:block}
+.sp{display:none;padding:4px 18px 30px}.sp.on{display:block}
+.intro{padding:14px 18px 2px}
+.intro h2{margin-top:6px}
+
+/* Cartes */
+.card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold2);border-radius:5px;padding:10px 14px;margin:10px 0}
+.card .lbl{font:600 .78rem "Segoe UI";letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.card.tip{border-left-color:var(--blue)}.card.tip .lbl{color:var(--blue)}
+.card.new{border-left-color:var(--purple)}.card.new .lbl{color:var(--purple)}
+.card.warn{border-left-color:var(--red)}.card.warn .lbl{color:var(--red)}
+.card.me{border-left-color:var(--green)}.card.me .lbl{color:var(--green)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols .card{margin:0}
+
+/* Badges */
+.v{display:inline-block;font:600 .68rem "Segoe UI";padding:1px 6px;border-radius:3px;vertical-align:1px;margin-left:4px;white-space:nowrap}
+.v.ok{background:#1f3b29;color:#9fe0b2}
+.v.q{background:#3d2a17;color:#f0b878}
+.v.b{background:#1d2a3b;color:#9cc3ec}
+
+/* Gemmes */
+.gem{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0}
+.gem>img,.gem .noimg{width:52px;height:52px;flex:none;border-radius:6px;background:#000;border:1px solid #2c261d}
+.gem .body{flex:1;min-width:0}
+.gem .nm{font-weight:600;font-size:1rem}
+.gem .nm.s{color:var(--skill)}.gem .nm.m{color:var(--minion)}.gem .nm.e{color:var(--spirit)}
+.gem .en{color:#7b715f;font-size:.8rem;margin-left:6px}
+.gem .meta{float:right;text-align:right;font-size:.78rem;color:var(--dim);line-height:1.3}
+.gem .meta b{font-size:.95rem}
+.gem .why{font-size:.9rem;margin:3px 0 6px}
+.links{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.links .lk{font-size:.75rem;color:#7b715f}
+.sup{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;padding:2px 9px 2px 3px;border-radius:14px;background:#1f2a35;border:1px solid #34495e;color:#cfe0f0}
+.sup img{width:20px;height:20px;border-radius:50%}
+.sup.noi{padding-left:9px}
+
+/* Touches */
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center;font-size:.85rem}
+.key kbd{display:inline-block;min-width:34px;padding:3px 8px;margin-bottom:4px;font:700 1rem Consolas,monospace;color:#15120e;background:var(--gold);border-radius:4px}
+.key.auto kbd{background:#3a3226;color:var(--title)}
+
+/* Équipement */
+.gear{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.slot{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:flex;gap:10px}
+.slot img,.slot .ph{width:46px;height:46px;flex:none;object-fit:contain;background:#07060a;border:1px solid #2c261d;border-radius:5px}
+.slot .ph{display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#4e4535}
+.slot .sn{font:600 .72rem "Segoe UI";text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.slot .it{font-weight:600;color:var(--title);font-size:.9rem}
+.slot .ds{font-size:.8rem;color:var(--dim);line-height:1.35}
+.slot.key2{border-color:var(--gold2);background:#1d1810}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem}
+th{text-align:left;font:600 .78rem "Segoe UI";text-transform:uppercase;letter-spacing:.06em;color:var(--gold);border-bottom:1px solid var(--gold2);padding:6px 8px}
+td{border-bottom:1px solid #2a241b;padding:7px 8px;vertical-align:top}
+td img{width:28px;height:28px;vertical-align:middle;margin-right:6px}
+td.n{white-space:nowrap;color:var(--title);font-weight:600}
+ol.prio{counter-reset:p;list-style:none;padding:0}
+ol.prio li{counter-increment:p;padding:6px 10px 6px 40px;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:5px;margin:5px 0}
+ol.prio li::before{content:counter(p);position:absolute;left:10px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#15120e;font:700 .78rem/20px "Segoe UI";text-align:center}
+code.rx{display:block;font:15px Consolas,monospace;background:#0a0908;border:1px dashed var(--gold2);padding:9px 12px;border-radius:6px;margin:6px 0;cursor:copy;color:#f3dca5}
+code.rx.done{border-color:var(--green);color:var(--green)}
+
+/* Liste à cocher */
+.check{list-style:none;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;background:var(--panel);border:1px solid var(--line);border-radius:5px;margin:5px 0;cursor:pointer}
+.check li input{margin-top:4px;accent-color:var(--gold);width:16px;height:16px;flex:none}
+.check li.done{opacity:.5}.check li.done span{text-decoration:line-through}
+.check .act{font:600 .7rem "Segoe UI";color:var(--gold);text-transform:uppercase;margin-right:4px}
+button.reset{float:right;font:600 .72rem "Segoe UI";color:var(--dim);background:none;border:1px solid var(--line);border-radius:4px;padding:2px 8px;cursor:pointer}
+
+/* Ascendance */
+.asc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.asc .card{margin:0;text-align:center}
+.asc .stp{font:600 .7rem "Segoe UI";text-transform:uppercase;color:var(--dim)}
+.asc .nd{font:600 1rem Georgia,serif;color:var(--title);margin:4px 0}
+.asc .card{font-size:.84rem}
+
+/* Mécaniques */
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.toc a{font-size:.82rem;text-decoration:none;padding:3px 9px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text)}
+.toc a:hover{border-color:var(--gold)}
+.meca section{border-top:1px solid var(--line);padding-top:4px;margin-top:18px}
+.cur{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cur div{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:6px 8px;font-size:.85rem}
+.cur img{width:34px;height:34px;flex:none}
+.cur b{display:block;font-size:.88rem}
+dl.lex{display:grid;grid-template-columns:200px 1fr;gap:0;margin:8px 0}
+dl.lex dt{font-weight:600;color:var(--title);padding:6px 8px;border-bottom:1px solid #2a241b}
+dl.lex dt i{display:block;font-weight:400;font-style:normal;color:#7b715f;font-size:.78rem}
+dl.lex dd{margin:0;padding:6px 8px;border-bottom:1px solid #2a241b;font-size:.9rem}
+footer{color:var(--dim);font-size:.85rem}
+
+.illu{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}
+.illu img{display:block;width:100%;height:auto}
+.illu figcaption{font-size:.82rem;color:var(--dim);padding:7px 12px;background:var(--panel)}
+.keys{grid-template-columns:repeat(4,1fr)}
+.retour{display:inline-block;margin-bottom:6px;font:600 .8rem "Segoe UI",sans-serif;color:var(--gold);text-decoration:none}.retour:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="in">
+    <a class="retour" href="/jeux/path-of-exile-2/">← Path of Exile 2</a>
+    <div class="kick">Path of Exile 2 · version 1.0 · guide débutant</div>
+    <h1>Rôdeuse Sagittaire<br>Flèche de foudre</h1>
+    <p>Un arc, une flèche qui rebondit toute seule d'un monstre à l'autre, et tu restes loin du danger. Une touche principale du premier au dernier acte.</p>
+    <div class="tags"><span class="tag g">Difficulté : facile</span><span class="tag">Rôdeuse → Sagittaire</span><span class="tag">Arc + foudre</span><span class="tag">Arbre officiel 1.0</span></div>
+  </div>
+</header>
+
+<nav class="main" role="tablist">
+  <button data-p="p1" class="on">Phase 1<small>Acte 1 · niv. 1-15</small></button>
+  <button data-p="p2">Phase 2<small>Actes 2-3 · niv. 15-35</small></button>
+  <button data-p="p3">Phase 3<small>Actes 3-4 · niv. 35-50</small></button>
+  <button data-p="p4">Phase 4<small>fin · cartes</small></button>
+  <button data-p="meca">Mécaniques<small>comprendre le jeu</small></button>
+  <button data-p="lex">Lexique<small>et sources</small></button>
+</nav>
+
+<!-- =================================== PHASE 1 =================================== -->
+<section class="panel on" id="p1">
+  <nav class="subt"><button data-s="comp" class="on">Compétences</button><button data-s="equip">Équipement</button><button data-s="arbre">Arbre de passifs</button><button data-s="camp">Campagne et conseils</button></nav>
+
+  <div class="sp on" data-s="comp">
+    <div class="intro" style="padding:6px 0 0"><h2>Phase 1 : une flèche qui fait le travail</h2>
+    <p>Tu tires <b>Flèche de foudre</b> sur le premier monstre d'un groupe : l'éclair saute ensuite sur ses voisins. Tu n'as pas besoin de viser juste, ni de t'approcher. C'est la compétence de départ du seul guide 1.0 complet sur ce build <span class="v b">1 source 1.0</span>, et elle est disponible <b>dès le niveau 1</b> (gemme de palier 1, vérifié sur poe2db) <span class="v ok">1.0</span>.</p></div>
+
+    <figure class="illu"><img src="img/illu/rebond.webp" alt="Un éclair saute d'un monstre à l'autre dans un marais"><figcaption>Ce que fait Flèche de foudre : la flèche touche le premier monstre, l'éclair rebondit sur les suivants.</figcaption></figure>
+
+    <h3>Tes touches</h3>
+    <div class="keys">
+      <div class="key"><kbd>clic</kbd><br><b>Flèche de foudre</b><br>sur le groupe</div>
+      <div class="key"><kbd>Q</kbd><br><b>Flèche paratonnerre</b><br>sur les gros groupes</div>
+      <div class="key"><kbd>W</kbd><br><b>Bombe de givre</b><br>avant un combat dur</div>
+      <div class="key auto"><kbd>auto</kbd><br>Héraut du tonnerre : activé une fois, il reste</div>
+    </div>
+    <div class="card tip"><div class="lbl">La boucle de combat</div>Pack normal : clic sur le groupe, c'est tout. Gros groupe ou monstre rare : Flèche paratonnerre au milieu, puis Flèche de foudre. Combat difficile : Bombe de givre d'abord (elle ralentit), puis on tire. Et tu recules dès qu'un monstre s'approche : à l'arc, la distance est ta meilleure armure.</div>
+
+    <h3>Gemmes et liens</h3>
+    <p class="sub">Une gemme brute qui tombe te laisse choisir n'importe quelle compétence de son palier ou en dessous. Le chiffre « palier » indique à partir de quel palier de gemme brute la compétence est disponible.</p>
+
+    <div class="gem"><img src="img/gemmes/lightning-arrow.webp" alt=""><div class="body">
+      <div class="meta">palier <b>1</b><br>niv. 1</div>
+      <div class="nm s">Flèche de foudre <span class="en">Lightning Arrow</span></div>
+      <div class="why">Ta compétence principale, du début à la fin. La flèche touche une cible, puis des éclairs frappent les ennemis autour. En 1.0, elle tire plus vite qu'avant (vitesse d'attaque 100 % au lieu de 90 %) <span class="v b">1 source 1.0</span>.</div>
+      <div class="links"><span class="lk">Supports :</span><span class="sup"><img src="img/gemmes/innervate.webp" alt="">Innervation</span><span class="sup"><img src="img/gemmes/elemental-armament-i.webp" alt="">Armement élémentaire I</span><span class="sup"><img src="img/gemmes/concentrated-area.webp" alt="">Zone concentrée</span></div>
+      <p class="sub" style="margin:4px 0 0">Sur les premiers boss : remplace Zone concentrée par <b>Ricochet I</b> (Chain I).</p>
+    </div></div>
+
+    <div class="gem"><img src="img/gemmes/lightning-rod.webp" alt=""><div class="body">
+      <div class="meta">palier <b>1</b><br>niv. 1</div>
+      <div class="nm s">Flèche paratonnerre <span class="en">Lightning Rod</span></div>
+      <div class="why">Une flèche tombe du ciel et se plante au sol : elle crée une zone qui électrocute ce qui reste dedans. Parfaite sur un groupe serré ou un boss qui bouge peu. Le guide la prend en premier en acte 1.</div>
+      <div class="links"><span class="lk">Supports :</span><span class="sup"><img src="img/gemmes/elemental-armament-i.webp" alt="">Armement élémentaire I</span><span class="sub">(déplacé depuis Flèche de foudre sur les boss)</span></div>
+    </div></div>
+
+    <div class="gem"><img src="img/gemmes/frost-bomb.webp" alt=""><div class="body">
+      <div class="meta">palier <b>1</b><br>coffre du camp</div>
+      <div class="nm s">Bombe de givre <span class="en">Frost Bomb</span></div>
+      <div class="why">Un orbe qui pulse du froid sur la zone et ralentit les ennemis. Bonus caché : un ennemi refroidi <i>et</i> choqué subit plus de dégâts grâce au notable Maîtrise des éléments (phase 2). On la trouve dans le <b>coffre du campement de Clearfell</b>. On la retire vers la fin de l'acte 2.</div>
+    </div></div>
+
+    <div class="gem"><img src="img/gemmes/herald-of-thunder.webp" alt=""><div class="body">
+      <div class="meta">palier <b>4</b><br>niv. 10<br>30 Esprit</div>
+      <div class="nm e">Héraut du tonnerre <span class="en">Herald of Thunder</span></div>
+      <div class="why">Tant qu'il est actif, tuer un ennemi choqué fait tomber des éclairs sur les ennemis proches. Tu l'actives une fois et tu l'oublies. Il demande <b>30 Esprit</b> : tu les gagnes en battant le Roi des brumes (acte 1).</div>
+    </div></div>
+
+    <div class="card"><div class="lbl">Pourquoi pas Tir de glace ?</div>Beaucoup de vieux guides partent sur Tir de glace. En 1.0, c'est une gemme de <b>palier 5</b> (niveau 14 minimum) et ses éclats ont été affaiblis <span class="v ok">1.0</span>. Flèche de foudre est là dès le niveau 1 et a été renforcée. Pas besoin de changer de compétence en route.</div>
+  </div>
+
+  <div class="sp" data-s="equip">
+    <h2>Équipement de l'acte 1</h2>
+    <p>En acte 1, presque tout vient du sol. Ne cherche pas la perfection : garde ce qui donne de la <b>vie</b> et des <b>résistances</b>, et prends le meilleur <b>arc</b> que tu trouves.</p>
+    <div class="gear">
+      <div class="slot key2"><img src="img/objets/recurve-bow.webp" alt=""><div><div class="sn">Arc</div><div class="it">Le plus de dégâts possible</div><div class="ds">Regarde les dégâts physiques et élémentaires plats (« ajoute X à Y dégâts »). C'est ta pièce la plus importante.</div></div></div>
+      <div class="slot"><div class="ph">➶</div><div><div class="sn">Carquois</div><div class="it">Ce qui tombe</div><div class="ds">Dégâts, vitesse d'attaque, vie. Il se porte dans l'autre main.</div></div></div>
+      <div class="slot key2"><div class="ph">👢</div><div><div class="sn">Bottes</div><div class="it">Vitesse de déplacement</div><div class="ds">Obligatoire selon le guide 1.0. 10 % de vitesse vaut plus que tout le reste.</div></div></div>
+      <div class="slot"><div class="ph">⛑</div><div><div class="sn">Casque</div><div class="it">Vie, résistances</div><div class="ds">Base cuir ou évasion de préférence.</div></div></div>
+      <div class="slot"><div class="ph">🛡</div><div><div class="sn">Armure</div><div class="it">Évasion, vie</div><div class="ds">La Rôdeuse esquive : les bases à évasion lui vont.</div></div></div>
+      <div class="slot"><div class="ph">✋</div><div><div class="sn">Gants</div><div class="it">Ce qui tombe</div><div class="ds">Vie, résistances, vitesse d'attaque.</div></div></div>
+      <div class="slot"><div class="ph">◯</div><div><div class="sn">Anneaux ×2</div><div class="it">Résistances</div><div class="ds">Feu, froid, foudre, vie, dégâts de foudre aux attaques.</div></div></div>
+      <div class="slot"><div class="ph">◈</div><div><div class="sn">Amulette</div><div class="it">Vie ou Esprit</div><div class="ds">L'Esprit te servira plus tard pour Danseur du vent.</div></div></div>
+      <div class="slot"><div class="ph">▬</div><div><div class="sn">Ceinture</div><div class="it">Vie, résistances</div><div class="ds">La ceinture porte les emplacements de charme.</div></div></div>
+    </div>
+
+    <h3>Ce que tu cherches sur un objet, dans l'ordre</h3>
+    <ol class="prio">
+      <li><b>Dégâts de l'arc</b> : physiques ou élémentaires plats, puis vitesse d'attaque. Un meilleur arc double tes dégâts d'un coup.</li>
+      <li><b>Vitesse de déplacement</b> sur les bottes.</li>
+      <li><b>« Ajoute X à Y dégâts de foudre aux attaques »</b> sur anneaux, gants, carquois.</li>
+      <li><b>Vie</b> et <b>résistances</b> feu, froid, foudre sur tout le reste.</li>
+    </ol>
+
+    <h3>Filtre à coller chez le marchand</h3>
+    <p class="sub">Clique pour copier, ouvre un marchand, colle dans sa barre de recherche : les objets utiles s'allument. <span class="v q">à vérifier en jeu</span></p>
+    <code class="rx">"déplacement|dégâts de foudre|vitesse d'attaque"</code>
+
+    <h3>Flacons et charmes</h3>
+    <div class="cols">
+      <div class="card"><div class="lbl">Flacons</div>Un flacon de vie, un de mana. Le guide 1.0 les remplace aux niveaux <b>10, 16, 23, 30, 40 et 50</b>, chez le marchand si rien ne tombe. Ils se rechargent en tuant et se remplissent aux points de passage.</div>
+      <div class="card"><div class="lbl">Charmes</div>3 emplacements au départ, jusqu'à 6 en 1.0 <span class="v ok">1.0</span>. Un charme se déclenche tout seul dans une situation précise (gelé, étourdi, en saignement). Mets ceux que tu trouves.</div>
+    </div>
+  </div>
+
+  <div class="sp" data-s="arbre">
+    <h2>Arbre de passifs : phase 1 (18 points)</h2>
+    <p>L'arbre ci-dessous est l'<b>arbre officiel 1.0</b> (données publiées par GGG le 11/12/2026). Survole un nœud pour lire son effet, molette pour zoomer, glisser pour te déplacer. Le bouton <b>▶ Auto</b> rejoue l'ordre des points un par un.</p>
+    <div class="tree" data-phase="0"></div>
+    <h3>Ce que tu prends</h3>
+    <ol class="prio">
+      <li><b>Instincts affûtés</b> (Honed Instincts) : vitesse d'attaque et des projectiles, Dextérité.</li>
+      <li><b>Tir propre</b> (Clean Shot) : tes flèches transpercent parfois et font plus de dégâts.</li>
+      <li><b>Blessures ignobles</b> (Vile Wounds) : +33 % de dégâts contre un ennemi atteint d'une altération. Tes éclairs choquent : il est presque toujours actif.</li>
+      <li><b>Rupture primitive</b> (Primal Sundering) : tes dégâts ignorent 12 % des résistances élémentaires.</li>
+    </ol>
+    <div class="card tip"><div class="lbl">Les nœuds « Attribut »</div>Ils donnent +5 à l'attribut de ton choix. Prends <b>Dextérité</b> : c'est ce que demandent tes gemmes et tes arcs. Un peu d'Intelligence seulement si une gemme ou un objet la réclame.</div>
+    <div class="card"><div class="lbl">Comment ce chemin a été tracé</div>Les notables et leur ordre viennent du guide 1.0 de ConquestCapped (12/12/2026). Le chemin le plus court entre eux a été calculé dans les données officielles de l'arbre 1.0. Les 29 notables du guide existent bien dans l'arbre 1.0. <span class="v b">calcul sur données 1.0</span></div>
+  </div>
+
+  <div class="sp" data-s="camp">
+    <h2>Acte 1 : à faire</h2>
+    <h3>À cocher <button class="reset" data-reset="p1">tout décocher</button></h3>
+    <ul class="check" data-k="p1">
+      <li><input type="checkbox"><span>Créer une <b>Rôdeuse</b> (Ranger), pas une Chasseresse (Huntress) : seule la Rôdeuse devient Sagittaire.</span></li>
+      <li><input type="checkbox"><span><span class="act">Début</span>Prendre Flèche de foudre avec la première gemme brute, puis Flèche paratonnerre.</span></li>
+      <li><input type="checkbox"><span>Ouvrir le <b>coffre du campement de Clearfell</b> : Bombe de givre.</span></li>
+      <li><input type="checkbox"><span>Placer Innervation, Armement élémentaire I et Zone concentrée sur Flèche de foudre dès que les gemmes de soutien tombent.</span></li>
+      <li><input type="checkbox"><span><span class="act">Boss</span>Battre le Roi des brumes (« The King in the Mists ») à Freyépine : <b>+30 Esprit</b> <span class="v ok">1.0</span>.</span></li>
+      <li><input type="checkbox"><span>Activer <b>Héraut du tonnerre</b> (niveau 10, gemme d'esprit brute).</span></li>
+      <li><input type="checkbox"><span>Changer de flacons au niveau 10.</span></li>
+      <li><input type="checkbox"><span>Ouvrir chaque marchand avec le filtre copié (onglet Équipement), surtout pour les bottes.</span></li>
+      <li><input type="checkbox"><span>Ramasser tout <b>Orbe de transmutation</b>, <b>d'augmentation</b> et <b>d'alchimie</b> : ils serviront à fabriquer ton arc du niveau 16.</span></li>
+    </ul>
+    <figure class="illu"><img src="img/illu/camp.webp" alt="Une archère trie son équipement au coin du feu"><figcaption>Au campement : ouvre le coffre, regarde chaque marchand, trie tes gemmes.</figcaption></figure>
+    <h3>Conseils</h3>
+    <div class="card me"><div class="lbl">Si tu meurs</div>En 1.0, un écran <b>récapitulatif de mort</b> montre ce qui t'a tué <span class="v ok">1.0</span>. Lis-le à chaque fois : 9 fois sur 10, c'est une résistance trop basse ou un coup de boss lent que tu pouvais esquiver avec la roulade (Espace).</div>
+    <div class="card tip"><div class="lbl">Tirer en reculant</div>Tire, recule, tire. Tes flèches partent vers ton curseur : vise le groupe, pas un monstre précis, les éclairs trouvent les autres. Si un monstre te colle, une roulade puis tu reprends.</div>
+  </div>
+</section>
+
+<!-- =================================== PHASE 2 =================================== -->
+<section class="panel" id="p2">
+  <nav class="subt"><button data-s="comp" class="on">Compétences</button><button data-s="equip">Équipement</button><button data-s="arbre">Arbre et ascendance</button><button data-s="camp">Campagne et conseils</button></nav>
+
+  <div class="sp on" data-s="comp">
+    <h2>Phase 2 : devenir Sagittaire, préparer les boss</h2>
+    <p>Rien ne change pour nettoyer les groupes : Flèche de foudre. On ajoute deux outils pour les <b>boss</b>, et on choisit l'ascendance <b>Sagittaire</b> (Deadeye) à la première épreuve, en acte 2.</p>
+
+    <h3>Tes touches</h3>
+    <div class="keys">
+      <div class="key"><kbd>clic</kbd><br><b>Flèche de foudre</b></div>
+      <div class="key"><kbd>Q</kbd><br><b>Flèche paratonnerre</b></div>
+      <div class="key"><kbd>W</kbd><br><b>Flèche foudroyante</b><br>boss</div>
+      <div class="key"><kbd>E</kbd><br><b>Marque voltaïque</b><br>boss, dès niv. 22</div>
+    </div>
+    <div class="card tip"><div class="lbl">Contre un boss, dans l'ordre</div><b>Marque voltaïque</b> sur le boss → <b>Flèche foudroyante</b> pour l'électrocuter → <b>Flèche paratonnerre</b> à ses pieds → <b>Flèche de foudre</b> en boucle. Recommence quand la marque disparaît.</div>
+
+    <h3>Nouvelles gemmes</h3>
+    <div class="gem"><img src="img/gemmes/electrocuting-arrow.webp" alt=""><div class="body">
+      <div class="meta">palier <b>5</b><br>niv. 14</div>
+      <div class="nm s">Flèche foudroyante <span class="en">Electrocuting Arrow</span></div>
+      <div class="why">Accroche une tige de foudre à l'ennemi. À force de coups, il est <b>électrocuté</b> : bloqué un instant, et il prend plus de dégâts avec le notable Foudroiement (phase 3).</div>
+    </div></div>
+    <div class="gem"><img src="img/gemmes/voltaic-mark.webp" alt=""><div class="body">
+      <div class="meta">palier <b>7</b><br>niv. 22</div>
+      <div class="nm s">Marque voltaïque <span class="en">Voltaic Mark</span></div>
+      <div class="why">Marque une cible : elle est plus facile à choquer, et sa mort déclenche une décharge sur les ennemis proches. À poser sur chaque boss et chaque monstre rare.</div>
+    </div></div>
+
+    <div class="card warn"><div class="lbl">Ruée mortelle : un anneau, pas une gemme</div>Le guide cite « Death Rush » au niveau 26 pour te déplacer plus vite. C'est une <b>bague unique</b> (Ruée mortelle, Bague d'émeraude) : précision, évasion, vol de vie, et <b>Assaut</b> (vitesse) pendant 4 secondes quand tu tues <span class="v ok">poe2db</span>. Si tu la croises, prends-la ; ne l'achète pas exprès.</div>
+  </div>
+
+  <div class="sp" data-s="equip">
+    <h2>Équipement des actes 2 et 3</h2>
+    <p>Le gros moment de cette phase : <b>fabriquer ton premier vrai arc</b> au niveau 16.</p>
+    <div class="card tip"><div class="lbl">L'arc du niveau 16 · recette du guide 1.0</div>
+      <div style="display:flex;gap:12px;align-items:center"><img src="img/objets/recurve-bow.webp" alt="" style="width:60px;height:60px;object-fit:contain;flex:none">
+      <div>Trouve ou achète un <b>Arc incurvé</b> (Recurve Bow) blanc. Utilise un <b>Orbe d'alchimie</b> (rare à 4 propriétés), puis un <b>Orbe royal</b> et des <b>Orbes exaltés</b> jusqu'à 6 propriétés. Il te portera jusqu'au niveau 33 <span class="v b">1 source 1.0</span>.</div></div>
+    </div>
+    <div class="gear">
+      <div class="slot key2"><img src="img/objets/recurve-bow.webp" alt=""><div><div class="sn">Arc</div><div class="it">Arc incurvé fabriqué</div><div class="ds">Dégâts physiques et de foudre plats, vitesse d'attaque.</div></div></div>
+      <div class="slot key2"><img src="img/gemmes/death-rush.webp" alt=""><div><div class="sn">Anneau</div><div class="it">Ruée mortelle (si trouvée)</div><div class="ds">Assaut à chaque monstre tué.</div></div></div>
+      <div class="slot"><div class="ph">👢</div><div><div class="sn">Bottes</div><div class="it">Déplacement + résistances</div><div class="ds">Garde au moins 10 % de vitesse.</div></div></div>
+    </div>
+    <h3>Charmes conseillés</h3>
+    <table>
+      <tr><th>Charme</th><th>Quand il se déclenche</th><th>Pourquoi</th></tr>
+      <tr><td class="n"><img src="img/objets/charm-thawing.webp" alt="">Charme de dégel</td><td>quand tu es gelé</td><td>Être gelé = ne plus bouger = mourir. Le premier à mettre.</td></tr>
+      <tr><td class="n"><img src="img/objets/charm-stone.webp" alt="">Charme de pierre</td><td>quand tu es étourdi</td><td>Les gros coups de boss étourdissent.</td></tr>
+      <tr><td class="n"><img src="img/objets/charm-staunching.webp" alt="">Charme de cicatrisation</td><td>quand tu saignes</td><td>Le saignement fait mal si tu cours.</td></tr>
+    </table>
+    <p class="sub">Les charmes ne dépendent pas du build : ce sont les mêmes conseils que pour tout débutant.</p>
+  </div>
+
+  <div class="sp" data-s="arbre">
+    <h2>Arbre de passifs : phase 2 (+19 points, 37 au total)</h2>
+    <div class="tree" data-phase="1"></div>
+    <h3>Ce que tu prends</h3>
+    <ol class="prio">
+      <li><b>Maîtrise des éléments</b> (Harness the Elements) : +20 % de dégâts par type d'altération élémentaire sur l'ennemi. Choc (foudre) + refroidissement (Bombe de givre) = +40 %.</li>
+      <li><b>Catalyse</b> (Catalysis) : +20 % de dégâts élémentaires des attaques.</li>
+      <li><b>Frappe mutilante</b> (Maiming Strike) : +25 % de dégâts d'attaque, et tes coups ralentissent parfois.</li>
+      <li><b>Succession leste</b> (Agile Succession) : vitesse d'attaque et évasion.</li>
+    </ol>
+
+    <h2>Ascendance Sagittaire</h2>
+    <p>8 points au total, par paires de 2, gagnés dans les épreuves d'ascendance <span class="v ok">1.0</span>. Clique sur <b>Ascendance</b> dans l'arbre pour la voir.</p>
+    <div class="asc">
+      <div class="card"><div class="stp">Épreuve 1 · acte 2</div><div class="nd">Spécialisation de la distance</div>choisis <b>Tir lointain</b> : jusqu'à +20 % de dégâts quand ta flèche a parcouru 7 m</div>
+      <div class="card"><div class="stp">Épreuve 2 · acte 3</div><div class="nd">Munitions infinies</div>tes compétences tirent <b>un projectile de plus</b></div>
+      <div class="card"><div class="stp">Épreuve 3 · niv. 60+</div><div class="nd">Vents convergents</div>tu gagnes <b>Vent porteur</b> (vitesse) en utilisant une compétence</div>
+      <div class="card" style="border-left-color:var(--green)"><div class="stp">Épreuve 4 · niv. 75+</div><div class="nd">Tireur d'élite mirage</div>un double de toi qui tire aussi <span class="v q">à vérifier</span></div>
+    </div>
+    <div class="card me"><div class="lbl">Tir lointain ou À bout portant ?</div>Le guide 1.0 laisse le choix. Pour toi : <b>Tir lointain</b>. À bout portant donne ses dégâts à moins de 3,5 m, donc il oblige à jouer collé aux monstres. Tout le principe de ce build, c'est de tirer de loin.</div>
+  </div>
+
+  <div class="sp" data-s="camp">
+    <h2>Actes 2 et 3 : à faire</h2>
+    <h3>À cocher <button class="reset" data-reset="p2">tout décocher</button></h3>
+    <ul class="check" data-k="p2">
+      <li><input type="checkbox"><span><span class="act">Niv. 14</span>Prendre Flèche foudroyante (gemme brute de palier 5).</span></li>
+      <li><input type="checkbox"><span><span class="act">Niv. 16</span>Fabriquer l'Arc incurvé (onglet Équipement). Nouveaux flacons.</span></li>
+      <li><input type="checkbox"><span><span class="act">Acte 2</span>Battre <b>Balbala la Traîtresse</b> : elle donne la <b>Barya de Balbala</b>, qui ouvre l'Épreuve des Sekhemas <span class="v ok">1.0</span>.</span></li>
+      <li><input type="checkbox"><span>Réussir l'Épreuve des Sekhemas → <b>Sagittaire</b> → Spécialisation de la distance → <b>Tir lointain</b>.</span></li>
+      <li><input type="checkbox"><span>Vallée des Titans, quête du Médaillon : <b>+1 emplacement de charme</b> <span class="v ok">1.0</span>.</span></li>
+      <li><input type="checkbox"><span><span class="act">Niv. 22</span>Prendre Marque voltaïque. Nouveaux flacons au niveau 23.</span></li>
+      <li><input type="checkbox"><span>Retirer Bombe de givre fin d'acte 2 ou début d'acte 3 si tu manques de touches.</span></li>
+      <li><input type="checkbox"><span><span class="act">Acte 3</span>Battre <b>Xyclucian, la Chimère</b> : elle ouvre l'Épreuve du Chaos <span class="v ok">1.0</span>.</span></li>
+      <li><input type="checkbox"><span>Réussir l'Épreuve du Chaos → <b>Munitions infinies</b>.</span></li>
+    </ul>
+    <figure class="illu"><img src="img/illu/boss.webp" alt="Une archère tire de loin sur un boss dans une arène"><figcaption>Contre un boss : reste hors des cercles rouges, ils annoncent ses gros coups.</figcaption></figure>
+    <h3>Réussir les épreuves</h3>
+    <div class="cols">
+      <div class="card"><div class="lbl">Sekhemas (acte 2)</div>Tu as une barre d'<b>Honneur</b> en plus de ta vie : si elle tombe à zéro, l'épreuve s'arrête. Elle ne se soigne presque pas. Ici, ta portée est un atout : tue les monstres avant qu'ils ne te touchent <span class="v ok">1.0</span>.</div>
+      <div class="card"><div class="lbl">Chaos (acte 3)</div>Tu choisis des « Tribulations » qui se cumulent : prends les plus légères. Xyclucian frappe en <b>feu et froid</b> : monte ces deux résistances avant d'y aller <span class="v ok">1.0</span>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================== PHASE 3 =================================== -->
+<section class="panel" id="p3">
+  <nav class="subt"><button data-s="comp" class="on">Compétences</button><button data-s="equip">Équipement</button><button data-s="arbre">Arbre de passifs</button><button data-s="camp">Campagne et conseils</button></nav>
+
+  <div class="sp on" data-s="comp">
+    <h2>Phase 3 : plus de flèches, plus d'éclairs</h2>
+    <p>Le build prend de l'ampleur : <b>Scindement</b> fait éclater ta flèche en plusieurs, et l'arbre ajoute la pénétration de foudre et le bonus du Héraut. Tes touches ne changent pas.</p>
+    <figure class="illu"><img src="img/illu/orage.webp" alt="Une archère marche sous l'orage, des éclairs frappent les monstres autour d'elle"><figcaption>Héraut du tonnerre : chaque ennemi choqué qui meurt fait tomber des éclairs autour.</figcaption></figure>
+
+    <h3>Nouvelles gemmes et supports</h3>
+    <div class="gem"><img src="img/gemmes/fork.webp" alt=""><div class="body">
+      <div class="meta">niv. 32-41</div>
+      <div class="nm s">Scindement <span class="en">Fork</span></div>
+      <div class="why">Support pour Flèche de foudre : la flèche se divise en deux à l'impact. Encore plus de monstres touchés sans viser. Le guide l'ajoute au niveau 41 ; la gemme est disponible dès le niveau 32 selon poe2db.</div>
+    </div></div>
+    <div class="gem"><img src="img/gemmes/wind-dancer.webp" alt=""><div class="body">
+      <div class="meta">palier <b>4</b><br>gemme d'esprit</div>
+      <div class="nm e">Danseur du vent <span class="en">Wind Dancer</span></div>
+      <div class="why">Une défense passive : tant que tu n'es pas touché, tu esquives mieux. Elle demande de l'Esprit : active-la quand tu en as assez en plus du Héraut (Esprit sur l'amulette, quêtes).</div>
+    </div></div>
+
+    <div class="card"><div class="lbl">Le guide en garde une pour plus tard</div><b>Tornade de flèches</b> (Tornado Shot, palier 11, niveau 41) rejoint la liste au niveau 53 pour les boss. Voir phase 4.</div>
+  </div>
+
+  <div class="sp" data-s="equip">
+    <h2>Équipement des actes 3 et 4</h2>
+    <div class="gear">
+      <div class="slot key2"><img src="img/objets/dualstring-bow.webp" alt=""><div><div class="sn">Arc · niveau 33</div><div class="it">Arc double-corde ou Arc de cultiste</div><div class="ds">Même recette qu'au niveau 16 : alchimie, royal, exaltés.</div></div></div>
+      <div class="slot"><img src="img/objets/foxshade.webp" alt=""><div><div class="sn">Armure · unique</div><div class="it">Ombrenard (Foxshade)</div><div class="ds">Évasion, Dextérité, et +20 % de déplacement tant que ta vie est pleine. Si tu la croises.</div></div></div>
+      <div class="slot"><img src="img/objets/wanderlust.webp" alt=""><div><div class="sn">Bottes · unique</div><div class="it">Pérambulations (Wanderlust)</div><div class="ds">+10 % de déplacement, et les ralentissements ne t'affectent plus. Bon marché.</div></div></div>
+      <div class="slot"><img src="img/objets/thrillsteel.webp" alt=""><div><div class="sn">Casque · unique</div><div class="it">Exaltacier (Thrillsteel)</div><div class="ds">Donne Assaut (vitesse). Effet complet <span class="v q">à vérifier</span>.</div></div></div>
+      <div class="slot"><img src="img/objets/painters-servant.webp" alt=""><div><div class="sn">Gants · unique</div><div class="it">Servant du peintre</div><div class="ds">Répartit tes dégâts élémentaires entre feu, froid et foudre : plus d'altérations différentes, donc Maîtrise des éléments plus fort <span class="v q">à vérifier</span>.</div></div></div>
+    </div>
+    <p class="sub">Uniques cités comme « pas chers » par le guide 1.0 <span class="v b">1 source 1.0</span>. Effets : textes officiels français (poe2db). Aucun n'est obligatoire.</p>
+    <h3>Résistances</h3>
+    <div class="card warn"><div class="lbl">Le vrai mur de l'acte 4</div>Vise <b>75 %</b> en feu, froid et foudre. Regarde ta fiche (touche C) après chaque acte : si une résistance est sous 75 %, c'est la première chose à corriger, avant les dégâts.</div>
+  </div>
+
+  <div class="sp" data-s="arbre">
+    <h2>Arbre de passifs : phase 3 (+27 points, 64 au total)</h2>
+    <div class="tree" data-phase="2"></div>
+    <h3>Ce que tu prends</h3>
+    <ol class="prio">
+      <li><b>Vitesse de fuite</b> (Escape Velocity) et <b>Accélération</b> : tu bouges plus vite.</li>
+      <li><b>Exploitation</b> (Exploit) : +25 % de dégâts contre un ennemi atteint d'une altération élémentaire.</li>
+      <li><b>Courants déferlants</b> (Surging Currents) : tes dégâts ignorent 15 % de la résistance à la foudre.</li>
+      <li><b>Foudroiement</b> (Electrocution) : les ennemis électrocutés prennent +20 % de dégâts. Va avec Flèche foudroyante.</li>
+      <li><b>Calamité imminente</b> (Coming Calamity) : <b>+40 % de dégâts de foudre</b> tant que Héraut du tonnerre est actif. Le plus gros bonus du build.</li>
+    </ol>
+  </div>
+
+  <div class="sp" data-s="camp">
+    <h2>Actes 3 et 4 : à faire</h2>
+    <h3>À cocher <button class="reset" data-reset="p3">tout décocher</button></h3>
+    <ul class="check" data-k="p3">
+      <li><input type="checkbox"><span><span class="act">Acte 3</span>Battre <b>Ignagduk, la sorcière des marais</b> : un objet à <b>+30 Esprit</b>. De quoi activer Danseur du vent.</span></li>
+      <li><input type="checkbox"><span><span class="act">Niv. 30</span>Nouveaux flacons.</span></li>
+      <li><input type="checkbox"><span><span class="act">Niv. 33</span>Fabriquer l'Arc double-corde ou de cultiste.</span></li>
+      <li><input type="checkbox"><span><span class="act">Niv. 40</span>Nouveaux flacons.</span></li>
+      <li><input type="checkbox"><span><span class="act">Niv. 41</span>Ajouter Scindement sur Flèche de foudre.</span></li>
+      <li><input type="checkbox"><span>Vérifier tes résistances à chaque changement d'acte.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =================================== PHASE 4 =================================== -->
+<section class="panel" id="p4">
+  <nav class="subt"><button data-s="comp" class="on">Compétences</button><button data-s="equip">Équipement</button><button data-s="arbre">Arbre et ascendance</button><button data-s="camp">Campagne et conseils</button></nav>
+
+  <div class="sp on" data-s="comp">
+    <h2>Phase 4 : fin de campagne et premières cartes</h2>
+    <p>Flèche de foudre nettoie toujours tout. On ajoute <b>Tornade de flèches</b> pour les boss, et les deux derniers points d'ascendance.</p>
+    <figure class="illu"><img src="img/illu/paratonnerre.webp" alt="Une flèche plantée au sol crée un cercle d'éclairs"><figcaption>Flèche paratonnerre : toujours utile sur un boss qui reste en place.</figcaption></figure>
+    <h3>Tes touches</h3>
+    <div class="keys">
+      <div class="key"><kbd>clic</kbd><br><b>Flèche de foudre</b></div>
+      <div class="key"><kbd>Q</kbd><br><b>Flèche paratonnerre</b></div>
+      <div class="key"><kbd>W</kbd><br><b>Flèche foudroyante</b></div>
+      <div class="key"><kbd>E</kbd><br><b>Marque voltaïque</b></div>
+      <div class="key"><kbd>R</kbd><br><b>Tornade de flèches</b><br>boss</div>
+      <div class="key auto"><kbd>auto</kbd><br>Héraut du tonnerre, Danseur du vent</div>
+    </div>
+    <div class="gem"><img src="img/gemmes/tornado-shot.webp" alt=""><div class="body">
+      <div class="meta">palier <b>11</b><br>niv. 41</div>
+      <div class="nm s">Tornade de flèches <span class="en">Tornado Shot</span></div>
+      <div class="why">Un tir en l'air qui retombe en pluie de flèches sur la zone visée. Le guide l'ajoute au niveau 53 pour les boss et la garde jusqu'à la fin.</div>
+    </div></div>
+    <div class="gem"><img src="img/gemmes/mirage-deadeye.webp" alt=""><div class="body">
+      <div class="meta">ascendance<br>épreuve 4</div>
+      <div class="nm e">Tireur d'élite mirage <span class="en">Mirage Deadeye</span></div>
+      <div class="why">Donné par le dernier nœud d'ascendance. Le texte exact de la compétence en 1.0 n'a pas été lu en entier <span class="v q">à vérifier</span>.</div>
+    </div></div>
+    <div class="card"><div class="lbl">Les deux sets d'armes</div>PoE2 te laisse deux sets d'armes, qu'on échange d'une touche. Le guide 1.0 place tes flèches sur le set I et Marque voltaïque sur le set II. Si ça t'embrouille, garde tout sur le set I : ça marche aussi.</div>
+  </div>
+
+  <div class="sp" data-s="equip">
+    <h2>Équipement de fin de campagne et de cartes</h2>
+    <table>
+      <tr><th>Pièce</th><th>Ce que tu cherches</th></tr>
+      <tr><td class="n"><img src="img/objets/artillery-bow.webp" alt="">Arc · niv. 46</td><td>Arc d'artillerie fabriqué. En fin de jeu : <b>Arc oblitérateur</b>, la meilleure base selon le guide.</td></tr>
+      <tr><td class="n">Casque</td><td>Base bouclier d'énergie : la défense de fin de jeu du guide est hybride, ~2000 de bouclier d'énergie.</td></tr>
+      <tr><td class="n">Armure</td><td>Évasion, 60-70 % selon le guide, plus vie.</td></tr>
+      <tr><td class="n">Amulette</td><td><b>30 Esprit</b> au moins en cartes pour garder Danseur du vent.</td></tr>
+      <tr><td class="n">Anneaux, gants, ceinture</td><td>Résistances 75 % partout, chaos 30 à 50 %, puis vie.</td></tr>
+    </table>
+    <div class="card tip"><div class="lbl">Fabriquer ses rares</div>Sur une bonne base : <b>Orbe de transmutation</b> → <b>Orbe d'augmentation</b> → <b>Orbe royal</b>, ou directement <b>Orbe d'alchimie</b>. Ensuite, des <b>Orbes exaltés</b> pour ajouter des propriétés. Le détail est dans l'onglet Mécaniques.</div>
+  </div>
+
+  <div class="sp" data-s="arbre">
+    <h2>Arbre de passifs : phase 4 (+35 points, 99 au total)</h2>
+    <div class="tree" data-phase="3"></div>
+    <h3>Ce que tu prends</h3>
+    <ol class="prio">
+      <li><b>Doigts rapides</b> (Quick Fingers) : chance de tirer une flèche de plus avec un arc.</li>
+      <li><b>Marqué pour la maladie</b> et <b>Agilité remarquable</b> : ta Marque voltaïque coûte moins et fait prendre +10 % de dégâts.</li>
+      <li><b>Le Chat sauvage</b> (The Wild Cat) : déviation et évasion en mouvement.</li>
+      <li><b>Puissance ingurgitée</b> (Imbibed Power) : bonus après chaque flacon.</li>
+      <li><b>Présence d'esprit</b>, <b>Frappe aveuglante</b>, <b>Éreinté</b> : défense, dégâts, chocs plus forts.</li>
+    </ol>
+    <h2>Fin de l'ascendance</h2>
+    <p>Épreuve 3 (niv. 60+) → <b>Vents convergents</b>. Épreuve 4 (niv. 75+) → <b>Tireur d'élite mirage</b>. Le détail des épreuves est dans l'onglet Mécaniques.</p>
+  </div>
+
+  <div class="sp" data-s="camp">
+    <h2>Fin de campagne et cartes</h2>
+    <h3>À cocher <button class="reset" data-reset="p4">tout décocher</button></h3>
+    <ul class="check" data-k="p4">
+      <li><input type="checkbox"><span><span class="act">Niv. 46</span>Fabriquer l'Arc d'artillerie. Nouveaux flacons au niveau 50.</span></li>
+      <li><input type="checkbox"><span><span class="act">Actes 5-6</span>Nouveaux en 1.0 : 24 zones, 18 boss <span class="v ok">1.0</span>. Leurs récompenses ne sont pas encore documentées <span class="v q">à vérifier</span>.</span></li>
+      <li><input type="checkbox"><span><span class="act">Niv. 53</span>Ajouter Tornade de flèches pour les boss.</span></li>
+      <li><input type="checkbox"><span>3e épreuve (Sekhemas niv. 60+ ou Chaos niv. 65+) → <b>Vents convergents</b>.</span></li>
+      <li><input type="checkbox"><span>4e épreuve (niv. 75+, avec boss final de l'épreuve) → <b>Tireur d'élite mirage</b>.</span></li>
+      <li><input type="checkbox"><span>Fin de campagne : récupérer la première Pierre de passage et ouvrir l'Atlas.</span></li>
+    </ul>
+    <div class="card me"><div class="lbl">Et après ?</div>Le guide 1.0 continue en hybride évasion et bouclier d'énergie, avec des objets chers (Headhunter, joyaux uniques). Pour découvrir les cartes, ce que tu as ici suffit largement. On en reparlera quand tu y seras.</div>
+  </div>
+</section>
+
+<!-- =================================== MÉCANIQUES =================================== -->
+<section class="panel meca" id="meca">
+  <div class="intro">
+    <h2>Comprendre le jeu</h2>
+    <p>Les mécaniques que tu croiseras pendant la campagne, expliquées pour un débutant. Étiquettes : <span class="v ok">1.0</span> confirmé par une source 1.0 · <span class="v b">base du jeu</span> fonctionnement inchangé depuis l'accès anticipé · <span class="v q">à vérifier</span> non confirmé.</p>
+    <div class="toc">
+      <a href="#m-arc">Arc et projectiles</a><a href="#m-alt">Choc et foudroiement</a><a href="#m-esprit">Esprit</a><a href="#m-gemmes">Gemmes</a><a href="#m-def">Survivre</a><a href="#m-flac">Flacons et charmes</a><a href="#m-asc">Ascendance</a><a href="#m-camp">Campagne</a><a href="#m-orbes">Orbes</a><a href="#m-mort">Mort et respec</a><a href="#m-fin">Fin de jeu</a><a href="#m-new">Nouveautés 1.0</a>
+    </div>
+  </div>
+  <div style="padding:0 18px 30px">
+
+  <section id="m-arc"><h2>L'arc et les projectiles</h2>
+    <ul>
+      <li><b>Visée :</b> tes flèches partent vers ton curseur. Vise un groupe, pas un monstre précis <span class="v b">base du jeu</span>.</li>
+      <li><b>Rebond (Ricochet, Chain) :</b> après avoir touché, le projectile repart vers un autre ennemi.</li>
+      <li><b>Transpercer (Pierce) :</b> le projectile traverse l'ennemi et continue tout droit.</li>
+      <li><b>Scindement (Fork) :</b> le projectile se divise en deux à l'impact.</li>
+      <li><b>Projectiles supplémentaires :</b> Munitions infinies, Doigts rapides : plus de flèches à chaque tir.</li>
+      <li><b>Tir lointain :</b> tes projectiles gagnent des dégâts en voyageant, jusqu'à +20 % après 7 m. Encore une raison de rester loin <span class="v ok">1.0</span>.</li>
+      <li><b>Carquois :</b> il se porte dans l'autre main avec un arc et ajoute ses bonus.</li>
+    </ul>
+  </section>
+
+  <section id="m-alt"><h2>Choc, foudroiement, refroidissement</h2>
+    <ul>
+      <li><b>Choc</b> (foudre) : l'ennemi choqué prend plus de dégâts pendant quelques secondes. Tes éclairs choquent souvent <span class="v b">base du jeu</span>.</li>
+      <li><b>Foudroiement</b> (Electrocute) : une jauge se remplit sous tes coups de foudre ; pleine, l'ennemi est bloqué un instant. Flèche foudroyante est faite pour ça.</li>
+      <li><b>Refroidissement</b> (froid) : l'ennemi ralentit. <b>Gel</b> : il ne bouge plus du tout.</li>
+      <li><b>Pourquoi c'est important ici :</b> plusieurs notables de ton arbre (Blessures ignobles, Maîtrise des éléments, Exploitation) donnent des dégâts contre un ennemi déjà atteint d'une altération. Plus tes ennemis sont choqués ou refroidis, plus tu tapes fort.</li>
+    </ul>
+  </section>
+
+  <section id="m-esprit"><h2>L'Esprit</h2>
+    <p>L'<b>Esprit</b> est une deuxième réserve, à côté du mana. Tu pars de <b>0</b>. Chaque compétence <b>persistante</b> (Héraut du tonnerre, Danseur du vent) en <b>réserve</b> une partie tant qu'elle est active <span class="v ok">1.0</span>.</p>
+    <ul>
+      <li><b>D'où il vient :</b> environ <b>100 Esprit</b> grâce aux boss et quêtes de campagne <span class="v ok">1.0</span>. Exemples : Roi des brumes (acte 1) +30, Ignagduk (acte 3) +30.</li>
+      <li><b>Sur l'équipement :</b> amulettes et armures peuvent en donner.</li>
+      <li><b>Si tu n'en as pas assez :</b> la compétence ne s'active pas. Garde le Héraut en priorité.</li>
+    </ul>
+  </section>
+
+  <section id="m-gemmes"><h2>Les gemmes</h2>
+    <div class="cols">
+      <div class="card"><div class="lbl"><img src="img/gemmes/uncut-skill-gem.webp" alt="" style="width:22px;vertical-align:-6px"> Gemme d'aptitude brute</div>Clic droit dessus : tu choisis <b>n'importe quelle compétence</b> de son palier ou en dessous <span class="v b">base du jeu</span>.</div>
+      <div class="card"><div class="lbl"><img src="img/gemmes/uncut-support-gem.webp" alt="" style="width:22px;vertical-align:-6px"> Gemme de soutien brute</div>Même principe pour les supports. Un support se place dans une compétence et modifie son fonctionnement.</div>
+    </div>
+    <ul>
+      <li><b>Emplacements de soutien :</b> une compétence a peu d'emplacements au départ. L'<b>Orbe de joaillier mineur</b> passe une gemme à 3 emplacements <span class="v ok">1.0</span>. Commence par Flèche de foudre.</li>
+      <li><b>Monter une gemme :</b> les gemmes gagnent des niveaux avec des gemmes brutes de palier supérieur. Le niveau demande un niveau de personnage et de la <b>Dextérité</b>.</li>
+      <li><b>Qualité :</b> le <b>Prisme de lapidaire</b> améliore la qualité d'une gemme.</li>
+      <li><b>Le Bossu</b> (The Hooded One) peut, contre de l'or, transformer une gemme en gemme brute du même palier <span class="v ok">1.0</span>.</li>
+      <li>On ne peut pas mettre deux fois le même support sur une compétence <span class="v b">base du jeu</span>.</li>
+    </ul>
+  </section>
+
+  <section id="m-def"><h2>Survivre</h2>
+    <figure class="illu"><img src="img/illu/roulade.webp" alt="Une archère roule sur le côté pour éviter la hache d'une brute"><figcaption>La roulade (Espace) : ta meilleure défense quand un monstre arrive au contact.</figcaption></figure>
+    <ul>
+      <li><b>Résistances :</b> feu, froid et foudre plafonnent à <b>75 %</b>. Ton objectif est 75 % partout, tout le temps <span class="v b">base du jeu</span>.</li>
+      <li><b>Évasion :</b> une chance d'éviter complètement un coup. C'est la défense naturelle de la Rôdeuse.</li>
+      <li><b>Déviation</b> (Deflection) : une partie des coups est déviée et fait moins mal. Le Chat sauvage en donne <span class="v ok">1.0</span>.</li>
+      <li><b>Bouclier d'énergie (ÉS) :</b> absorbe les coups avant la vie et se recharge tout seul si tu n'es pas touché pendant quelques secondes.</li>
+      <li><b>Roulade (Espace) :</b> te sort d'un encerclement et évite les coups lents qu'on voit venir. Les gros coups de boss s'annoncent : roule dès que tu vois l'animation.</li>
+      <li><b>Étourdissement :</b> une jauge se remplit quand tu prends des coups. Pleine, tu es étourdi un instant. Le Charme de pierre aide.</li>
+      <li><b>Exposition</b> (malus de résistance que posent certains monstres) : passe de −20 % à −30 % en 1.0 <span class="v ok">1.0</span>.</li>
+    </ul>
+  </section>
+
+  <section id="m-flac"><h2>Flacons et charmes</h2>
+    <ul>
+      <li><b>Flacons :</b> ils se rechargent en tuant et se remplissent aux points de passage <span class="v b">base du jeu</span>. Bois avant d'être bas en vie, pas après.</li>
+      <li><b>Charmes :</b> ils se déclenchent tout seuls dans une situation précise. Le nombre d'emplacements passe de 3 à <b>6</b> en 1.0 <span class="v ok">1.0</span>.</li>
+      <li><b>Qualité :</b> la <b>Bulle de souffleur de verre</b> améliore un flacon.</li>
+    </ul>
+  </section>
+
+  <section id="m-asc"><h2>L'ascendance</h2>
+    <table>
+      <tr><th>Points</th><th>Comment</th><th>Où, quand</th></tr>
+      <tr><td class="n">1-2</td><td>Première épreuve réussie (Sekhemas ou Chaos)</td><td>Sekhemas : acte 2, Barya de Balbala, zone niv. 22</td></tr>
+      <tr><td class="n">3-4</td><td>Épreuve du Chaos</td><td>Acte 3, Ultimatum inscrit chimérique (boss Xyclucian)</td></tr>
+      <tr><td class="n">5-6</td><td>Sekhemas niv. 60+ ou Chaos niv. 65+</td><td>Fin de campagne, Barya de djinn ou Ultimatum inscrit</td></tr>
+      <tr><td class="n">7-8</td><td>Les mêmes, avec le boss final de l'épreuve</td><td>Sekhemas niv. 75+ ou Chaos niv. 65+ avec 3 fragments</td></tr>
+    </table>
+    <p class="sub">Source : Maxroll 1.0 <span class="v ok">1.0</span>. L'ascendance Sagittaire n'a pas changé en 1.0 (Maxroll, 10/12).</p>
+  </section>
+
+  <section id="m-camp"><h2>La campagne 1.0</h2>
+    <ul>
+      <li><b>6 actes</b> en 1.0 : les actes 5 et 6 sont nouveaux (24 zones, 18 boss), les Interludes sont supprimés <span class="v ok">1.0</span>.</li>
+      <li>Si un boss te bloque, refais une zone ou deux : 2 niveaux changent beaucoup.</li>
+      <li>Certaines quêtes donnent des <b>points de passif</b>, de l'<b>Esprit</b> ou des <b>résistances</b> permanents. Ne les saute pas : le journal de quêtes (touche U) les signale.</li>
+    </ul>
+  </section>
+
+  <section id="m-orbes"><h2>Les orbes (la monnaie du jeu)</h2>
+    <p>Il n'y a pas de pièces : on échange et on fabrique avec des orbes.</p>
+    <div class="cur">
+      <div><img src="img/monnaie/orb-of-transmutation.webp" alt=""><span><b>Orbe de transmutation</b>objet normal → magique (1 propriété)</span></div>
+      <div><img src="img/monnaie/orb-of-augmentation.webp" alt=""><span><b>Orbe d'augmentation</b>ajoute une propriété à un objet magique</span></div>
+      <div><img src="img/monnaie/regal-orb.webp" alt=""><span><b>Orbe royal</b>magique → rare, en ajoutant une propriété</span></div>
+      <div><img src="img/monnaie/orb-of-alchemy.webp" alt=""><span><b>Orbe d'alchimie</b>normal → rare à 4 propriétés. La base de tes arcs fabriqués</span></div>
+      <div><img src="img/monnaie/exalted-orb.webp" alt=""><span><b>Orbe exalté</b>ajoute une propriété à un rare. Sert aussi d'unité de prix entre joueurs</span></div>
+      <div><img src="img/monnaie/chaos-orb.webp" alt=""><span><b>Orbe du chaos</b>retire une propriété au hasard d'un rare et en ajoute une</span></div>
+      <div><img src="img/monnaie/divine-orb.webp" alt=""><span><b>Orbe divin</b>relance les chiffres des propriétés. Précieuse : garde-la</span></div>
+      <div><img src="img/monnaie/vaal-orb.webp" alt=""><span><b>Orbe vaal</b>corrompt un objet : résultat imprévisible, objet ensuite figé</span></div>
+      <div><img src="img/monnaie/artificers-orb.webp" alt=""><span><b>Orbe d'artificier</b>ajoute une châsse à une armure ou arme martiale</span></div>
+      <div><img src="img/monnaie/lesser-jewellers-orb.webp" alt=""><span><b>Orbe de joaillier mineur</b>passe une gemme à 3 emplacements de soutien</span></div>
+      <div><img src="img/monnaie/gemcutters-prism.webp" alt=""><span><b>Prisme de lapidaire</b>qualité d'une gemme</span></div>
+      <div><img src="img/monnaie/glassblowers-bauble.webp" alt=""><span><b>Bulle de souffleur de verre</b>qualité d'un flacon</span></div>
+      <div><img src="img/monnaie/scroll-of-wisdom.webp" alt=""><span><b>Parchemin de sagesse</b>identifie un objet</span></div>
+      <div><img src="img/monnaie/gold.webp" alt=""><span><b>Or</b>marchands, Bossu (respec, gemmes)</span></div>
+    </div>
+    <p class="sub">Effets : textes officiels français (poe2db).</p>
+  </section>
+
+  <section id="m-mort"><h2>Mourir, respec et confort</h2>
+    <ul>
+      <li><b>Récapitulatif de mort</b> (nouveau en 1.0) : un écran montre ce qui t'a tué <span class="v ok">1.0</span>.</li>
+      <li><b>En campagne,</b> mourir te renvoie au dernier point de contrôle, sans autre perte. En fin de jeu, mourir dans une carte fait perdre la carte et de l'expérience <span class="v b">base du jeu</span>.</li>
+      <li><b>Respec :</b> le <b>Bossu</b>, au campement de Clearfell, rembourse des points de passif contre de l'or <span class="v b">base du jeu</span>.</li>
+      <li><b>Filtre de butin :</b> FilterBlade (filtres de NeverSink) cache les objets inutiles. Pour débuter, prends le niveau de rigueur le plus bas <span class="v q">à vérifier en 1.0</span>.</li>
+    </ul>
+  </section>
+
+  <section id="m-fin"><h2>Après la campagne : les cartes</h2>
+    <ul>
+      <li>La fin de jeu se joue sur l'<b>Atlas</b> avec des <b>Pierres de passage</b> (waystones) : chaque pierre ouvre une carte <span class="v b">base du jeu</span>.</li>
+      <li>Tu reçois une première pierre à la fin de la campagne. Ensuite, elles tombent dans les cartes.</li>
+    </ul>
+  </section>
+
+  <section id="m-new"><h2>Nouveautés 1.0 qui te concernent</h2>
+    <div class="card new"><div class="lbl">Arc et Rôdeuse</div><ul>
+      <li><b>Flèche de foudre</b> : vitesse d'attaque 100 % au lieu de 90 %. Renforcée.</li>
+      <li><b>Tir de glace</b> : passe au palier 5, éclats fixés à 7 projectiles. Affaiblie.</li>
+      <li><b>Mirage projeté</b> (ex-Mirage Archer) : moins bon.</li>
+      <li>Nouveau keystone <b>Arcane Archery</b> près du départ : arc + baguette. Pas pour toi.</li>
+      <li>31 nouveaux passifs Chasseresse / Rôdeuse.</li>
+    </ul><p class="sub">Source : notes 1.0 reprises par mein-mmo.de (08/12) <span class="v b">1 source 1.0</span>.</p></div>
+    <div class="card new"><div class="lbl">Le reste</div><ul>
+      <li><b>6 emplacements de charmes</b>, <b>récapitulatif de mort</b>, actes 5 et 6.</li>
+      <li>Nouvelles classes : Duelliste et Ombre.</li>
+    </ul></div>
+    <div class="card warn"><div class="lbl">Pièges de débutant</div><ul>
+      <li>Suivre un vieux guide Tir de glace : la gemme n'arrive qu'au niveau 14 et a été affaiblie.</li>
+      <li>Garder le même arc trop longtemps : tes dégâts en dépendent presque entièrement.</li>
+      <li>Oublier le Héraut du tonnerre : sans lui, Calamité imminente ne donne rien.</li>
+      <li>Ignorer les résistances : 75 % partout, toujours.</li>
+    </ul></div>
+  </section>
+  </div>
+</section>
+
+<!-- =================================== LEXIQUE =================================== -->
+<section class="panel" id="lex">
+  <div style="padding:14px 18px 30px">
+  <h2>Lexique français ↔ anglais</h2>
+  <p class="sub">Les guides sont souvent en anglais : voici la correspondance avec ton jeu en français.</p>
+  <dl class="lex">
+    <dt>Rôdeuse<i>Ranger</i></dt><dd>Ta classe. À ne pas confondre avec la Chasseresse (Huntress).</dd>
+    <dt>Sagittaire<i>Deadeye</i></dt><dd>Ton ascendance.</dd>
+    <dt>Aptitude<i>Skill</i></dt><dd>Compétence.</dd>
+    <dt>Flèche de foudre<i>Lightning Arrow</i></dt><dd>Ta compétence principale.</dd>
+    <dt>Flèche paratonnerre<i>Lightning Rod</i></dt><dd>Flèche qui tombe du ciel et crée une zone d'éclairs.</dd>
+    <dt>Ricochet<i>Chain</i></dt><dd>Le projectile rebondit vers un autre ennemi.</dd>
+    <dt>Scindement<i>Fork</i></dt><dd>Le projectile se divise en deux.</dd>
+    <dt>Transpercer<i>Pierce</i></dt><dd>Le projectile traverse l'ennemi.</dd>
+    <dt>Choc<i>Shock</i></dt><dd>Altération de foudre : l'ennemi prend plus de dégâts.</dd>
+    <dt>Foudroiement<i>Electrocute</i></dt><dd>L'ennemi est bloqué un instant par la foudre.</dd>
+    <dt>Refroidissement<i>Chill</i></dt><dd>Altération de froid : l'ennemi ralentit.</dd>
+    <dt>Marque<i>Mark</i></dt><dd>Malus posé sur une cible (Marque voltaïque).</dd>
+    <dt>Héraut<i>Herald</i></dt><dd>Compétence persistante qui ajoute un effet quand tu tues.</dd>
+    <dt>Esprit<i>Spirit</i></dt><dd>Réserve qui fait tourner tes compétences persistantes.</dd>
+    <dt>Évasion<i>Evasion</i></dt><dd>Chance d'éviter un coup.</dd>
+    <dt>Déviation<i>Deflection</i></dt><dd>Chance qu'un coup fasse moins mal.</dd>
+    <dt>Assaut<i>Onslaught</i></dt><dd>Bonus de vitesse temporaire.</dd>
+    <dt>Vent porteur<i>Tailwind</i></dt><dd>Bonus de vitesse de l'ascendance Sagittaire.</dd>
+    <dt>Gemme brute<i>Uncut gem</i></dt><dd>Gemme vierge : tu choisis la compétence.</dd>
+    <dt>Soutien<i>Support</i></dt><dd>Gemme qui modifie une compétence.</dd>
+    <dt>Notable<i>Notable</i></dt><dd>Gros nœud de l'arbre, avec un effet fort.</dd>
+    <dt>Épreuve<i>Trial</i></dt><dd>Donjon qui donne des points d'ascendance.</dd>
+    <dt>Pierre de passage<i>Waystone</i></dt><dd>Objet qui ouvre une carte en fin de jeu.</dd>
+  </dl>
+
+  <h2>Faire évoluer ce guide</h2>
+  <ul>
+    <li><b>Arbre :</b> le chemin vient du fichier <code>arbre/build.js</code> (une liste de numéros de nœuds par phase). Survole un nœud : son numéro s'affiche en bas de l'infobulle.</li>
+    <li><b>Données :</b> l'arbre affiché vient de l'export officiel GGG, version 1.0.0.</li>
+  </ul>
+
+  <footer>
+    <h3>Sources (lues le 14/12/2026)</h3>
+    <ul>
+      <li><a href="https://github.com/grindinggear/poe2-skilltree-export">GGG — export officiel de l'arbre passif, version 1.0.0 (11/12)</a></li>
+      <li><a href="https://conquestcapped.com/guides/path-of-exile-2/lightning-arrow-deadeye-build/">ConquestCapped — Lightning Arrow Deadeye (1.0, 12/12)</a> : gemmes, ordre de l'arbre, ascendance, arcs.</li>
+      <li><a href="https://maxroll.gg/poe2/resources/deadeye-ascendancy">Maxroll — Ascendance Deadeye (10/12)</a> · <a href="https://maxroll.gg/poe2/getting-started/trials-of-ascendancy">Épreuves (1.0)</a> · <a href="https://maxroll.gg/poe2/resources/currency-guide">Orbes (1.0)</a></li>
+      <li><a href="https://mein-mmo.de/path-of-exile-2-patch-notes-1-0/2/">mein-mmo.de — notes 1.0 (08/12)</a></li>
+      <li><a href="https://poe2db.tw/fr/Lightning_Arrow">poe2db</a> : paliers des gemmes, noms français, icônes et textes des objets.</li>
+    </ul>
+    <p>Guide non testé en jeu. Un seul guide 1.0 complet existe pour ce build : les points marqués <span class="v b">1 source 1.0</span> n'ont pas de deuxième confirmation. Illustrations générées en local.</p>
+  </footer>
+  </div>
+</section>
+
+
+<script src="arbre/tree-data.js"></script>
+<script src="arbre/build.js"></script>
+<script src="arbre/noms-fr.js"></script>
+<script src="arbre/tree-widget.js"></script>
+<script>
+const mem={};
+const store={
+  getItem:k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},
+  setItem:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}
+};
+// Onglets principaux
+const mains=[...document.querySelectorAll('nav.main button')];
+function showMain(id){
+  mains.forEach(b=>b.classList.toggle('on',b.dataset.p===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));
+  store.setItem('poe2r-tab',id);
+}
+mains.forEach(b=>b.onclick=()=>{showMain(b.dataset.p);window.scrollTo({top:document.querySelector('nav.main').offsetTop})});
+// Sous-onglets
+document.querySelectorAll('.panel').forEach(panel=>{
+  const subs=[...panel.querySelectorAll('nav.subt button')];
+  if(!subs.length)return;
+  const show=s=>{
+    subs.forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+    panel.querySelectorAll('.sp').forEach(d=>d.classList.toggle('on',d.dataset.s===s));
+    store.setItem('poe2r-sub-'+panel.id,s);
+  };
+  subs.forEach(b=>b.onclick=()=>show(b.dataset.s));
+  const saved=store.getItem('poe2r-sub-'+panel.id); if(saved)show(saved);
+});
+showMain(store.getItem('poe2r-tab')||'p1');
+// Arbres
+document.querySelectorAll('.tree').forEach(el=>TreeWidget(el,{phase:+el.dataset.phase,height:720}));
+// Listes à cocher
+document.querySelectorAll('ul.check').forEach(ul=>{
+  const k='poe2r-'+ul.dataset.k, items=[...ul.querySelectorAll('li')];
+  let st=[]; try{st=JSON.parse(store.getItem(k)||'[]')}catch(e){}
+  items.forEach((li,i)=>{
+    const cb=li.querySelector('input');
+    cb.checked=!!st[i]; li.classList.toggle('done',cb.checked);
+    li.onclick=e=>{ if(e.target!==cb)cb.checked=!cb.checked; li.classList.toggle('done',cb.checked);
+      store.setItem(k,JSON.stringify(items.map(x=>x.querySelector('input').checked))); };
+  });
+});
+document.querySelectorAll('button.reset').forEach(b=>b.onclick=()=>{
+  const ul=document.querySelector(`ul.check[data-k="${b.dataset.reset}"]`);
+  ul.querySelectorAll('li').forEach(li=>{li.querySelector('input').checked=false;li.classList.remove('done')});
+  store.setItem('poe2r-'+b.dataset.reset,'[]');
+});
+// Copie des filtres
+document.querySelectorAll('code.rx').forEach(c=>c.onclick=()=>{
+  const t=c.textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const r=document.createRange();r.selectNodeContents(c);getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')});
+  c.classList.add('done'); const o=c.textContent; c.textContent='Copié : '+o; setTimeout(()=>{c.textContent=o;c.classList.remove('done')},1400);
+});
+</script>
+</body>
+</html>

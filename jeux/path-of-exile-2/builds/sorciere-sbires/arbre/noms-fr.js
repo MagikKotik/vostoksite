@@ -1,0 +1,42 @@
+// Noms français des nœuds du build (noms : poe2db.tw/fr ; effets : traduits depuis le texte officiel GGG 1.0 de data.json,
+// car plusieurs effets français de poe2db datent d'avant la 1.0). Clé = nom anglais exact du nœud.
+window.NOMS_FR = {
+  // Notables
+  "Emboldening Lead": { fr: "Gouvernement enhardissant", effet_fr: "Créatures : +30 % de dégâts si tu as touché un ennemi récemment" },
+  "Gravedigger": { fr: "Fossoyeur", effet_fr: "Créatures : réapparaissent 15 % plus vite · tu récupères 2 % de ta vie quand une créature réapparaît" },
+  "Necrotised Flesh": { fr: "Chair nécrosée", effet_fr: "Créatures : +40 % de vie max · 10 % de récupération de vie en moins" },
+  "Relentless Fallen": { fr: "Déchus implacables", effet_fr: "+3 % de vitesse de déplacement · créatures : +20 % de déplacement, +8 % de vitesse d'attaque et d'incantation" },
+  "Deadly Swarm": { fr: "Essaim mortel", effet_fr: "Créatures : +15 % de dégâts · +20 % de déplacement après un coup critique récent" },
+  "Restless Dead": { fr: "Morts agités", effet_fr: "Créatures : réapparaissent 25 % plus vite" },
+  "Crystalline Flesh": { fr: "Chair cristalline", effet_fr: "Créatures : +20 % à toutes les résistances élémentaires · +5 % aux résistances max" },
+  "Comradery": { fr: "Camaraderie", effet_fr: "+30 % de dégâts · créatures : +30 % de dégâts" },
+  "Growing Swarm": { fr: "Essaim grandissant", effet_fr: "Créatures : +20 % de zone d'effet · +20 % de vitesse de recharge" },
+  "Pure Energy": { fr: "Énergie à l'état pur", effet_fr: "+30 % de bouclier d'énergie max · +10 Intelligence" },
+  "Profane Commander": { fr: "Commandant profane", effet_fr: "+30 % de zone de Présence · +4 % d'Esprit" },
+  "Vile Mending": { fr: "Raccommodage ignoble", effet_fr: "Créatures : +20 % de vie max · régénèrent 3 % de vie par seconde · +13 % de résistance au chaos" },
+  "Dead can Dance": { fr: "Dead can Dance (nom français non trouvé)", effet_fr: "Créatures : +25 % de vie max · +25 % d'évasion" },
+  "Living Death": { fr: "Mort ambulante", effet_fr: "Créatures : +22 % à toutes les résistances élémentaires · +3 % aux résistances max" },
+  "Self Sacrificing": { fr: "Sacrifice de soi", effet_fr: "Aptitudes : −20 % d'efficacité de réservation d'Esprit · aptitudes de créatures : +40 %. Net pour tes sbires : +20 %, donc plus de spectres" },
+  // Petits nœuds
+  "Spell Damage": { fr: "Dégâts des sorts", effet_fr: "+10 % de dégâts des sorts" },
+  "Attribute": { fr: "Attribut", effet_fr: "+5 à l'attribut de ton choix. Prends Intelligence, sauf s'il te manque de la Force ou de la Dextérité pour une pièce d'équipement" },
+  "Spell and Minion Damage": { fr: "Dégâts des sorts et des créatures", effet_fr: "+10 % de dégâts des sorts · créatures : +10 % de dégâts" },
+  "Minion Life and Minion Revive Speed": { fr: "Vie et réapparition des créatures", effet_fr: "Créatures : +8 % de vie max · réapparaissent 8 % plus vite" },
+  "Minion Revive Speed": { fr: "Réapparition des créatures", effet_fr: "Créatures : réapparaissent 10 % plus vite" },
+  "Minion Damage": { fr: "Dégâts des créatures", effet_fr: "Créatures : +10 % de dégâts" },
+  "Damage and Minion Damage": { fr: "Dégâts et dégâts des créatures", effet_fr: "+15 % de dégâts · créatures : +15 % de dégâts" },
+  "Presence Area": { fr: "Zone de Présence", effet_fr: "+15 à 20 % de zone de Présence (la zone autour de toi où tes bonus d'alliés s'appliquent)" },
+  "Minion Life and Chaos Resistance": { fr: "Vie et résistance au chaos des créatures", effet_fr: "Créatures : +8 % de vie max · +7 % de résistance au chaos" },
+  "Minion Resistances": { fr: "Résistances des créatures", effet_fr: "Créatures : +8 % à toutes les résistances élémentaires" },
+  "Ally Damage": { fr: "Dégâts des alliés", effet_fr: "Alliés dans ta Présence : +20 % de dégâts · toi : −10 % de dégâts (tu ne tapes presque plus, c'est sans importance)" },
+  // Ascendance Infernaliste
+  "Infernalist": { fr: "Infernaliste", effet_fr: "Départ de l'ascendance" },
+  "Vassal of K'Tash": { fr: "Vassal de K'Tash", effet_fr: "Donne l'aptitude Mage démoniaque : un démon qui réapparaît et lance les sorts que tu places dans sa gemme" },
+  "Altered Flesh": { fr: "Chair altérée", effet_fr: "15 % des dégâts physiques et 20 % des dégâts de froid et de foudre subis sont pris en feu. Monte ta résistance au feu, elle protège alors contre presque tout" },
+  "Beidat's Will": { fr: "Volonté de Beidat", effet_fr: "Réserve 33 % de ta vie · +1 Esprit max par tranche de 25 vie max. Plus de vie = plus de spectres" },
+  "Beidat's Hand": { fr: "Main de Beidat", effet_fr: "Réserve 33 % de ta vie · +1 bouclier d'énergie max par tranche de 8 vie max" },
+  "Loyal Hellhound": { fr: "Molosse infernal fidèle", effet_fr: "Donne l'aptitude Molosse infernal : un chien de feu permanent avec une commande (il charge et explose)" },
+  "Loyal Pack": { fr: "Meute fidèle", effet_fr: "+2 Molosses infernaux" },
+  "Minion Life": { fr: "Vie des créatures", effet_fr: "Créatures : vie max augmentée" },
+  "Life": { fr: "Vie", effet_fr: "Vie max augmentée" }
+};

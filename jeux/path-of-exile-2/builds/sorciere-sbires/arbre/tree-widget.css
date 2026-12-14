@@ -1,0 +1,24 @@
+.tw{position:relative;width:100%;border:1px solid #3a3226;border-radius:6px;overflow:hidden;background:#07080b}
+.tw canvas{display:block;width:100%;cursor:grab;touch-action:none}
+.tw canvas:active{cursor:grabbing}
+.tw-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#14110d;border-bottom:1px solid #3a3226}
+.tw-bar button{font:600 13px system-ui,sans-serif;color:#cdbf9f;background:#221d16;border:1px solid #4a3f2e;border-radius:4px;padding:5px 11px;cursor:pointer}
+.tw-bar button:hover{border-color:#a8894f;color:#f0dfb5}
+.tw-bar button.on{background:#a8894f;color:#14110d;border-color:#a8894f}
+.tw-bar button.sep{margin-left:auto}
+.tw-tip{position:absolute;display:none;max-width:340px;pointer-events:none;background:#0d0c0aee;border:1px solid #a8894f;border-radius:5px;padding:9px 11px;font:13px/1.4 system-ui,sans-serif;color:#d8d2c4;z-index:5;box-shadow:0 6px 20px #000a}
+.tw-tip b{display:block;color:#f0dfb5;font-size:14px}
+.tw-tip i{display:block;color:#8a8170;font-size:12px}
+.tw-tip ul{margin:6px 0 4px;padding-left:16px;color:#8fb3e0}
+.tw-tip .tw-ord{font-weight:600;margin-top:4px}
+.tw-tip .tw-fr{margin-top:6px;color:#e6dcc6}
+.tw-tip small{color:#5d564a}
+.tw-leg{display:flex;flex-wrap:wrap;gap:14px;padding:7px 10px;background:#14110d;border-top:1px solid #3a3226;font:12px system-ui,sans-serif;color:#b9ad93}
+.tw-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.tw-leg .tot{margin-left:auto;color:#f0dfb5;font-weight:600}
+.tw-step{display:flex;align-items:center;gap:6px;padding:7px 8px;background:#14110d;border-top:1px solid #3a3226;font:13px system-ui,sans-serif;color:#b9ad93}
+.tw-step button{font:600 13px system-ui,sans-serif;color:#cdbf9f;background:#221d16;border:1px solid #4a3f2e;border-radius:4px;padding:4px 9px;cursor:pointer}
+.tw-step button:hover{border-color:#a8894f;color:#f0dfb5}
+.tw-step input{flex:1;accent-color:#a8894f}
+.tw-step .tw-sl{min-width:260px}
+.tw-step b{color:#f0dfb5}

@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorcière Infernaliste · Spectres — guide débutant PoE2 1.0</title>
+<meta name="claude:search" content="Guide de build Path of Exile 2 version 1.0 pour débutant : Sorcière Infernaliste invocatrice de spectres, en français. Onglets par phase de campagne avec compétences, équipement, arbre de passifs interactif pas à pas et listes à cocher, plus un onglet de mécaniques du jeu et un lexique. Thème sombre façon jeu, icônes de gemmes et d'orbes."><link rel="stylesheet" href="arbre/tree-widget.css">
+<style>
+:root{
+  --bg:#0c0b09;--panel:#15120e;--panel2:#1c1813;--line:#3a3226;--text:#d9d1c0;--dim:#9c917c;
+  --gold:#c9a45c;--gold2:#8a7040;--title:#f0dfb5;--green:#6fd08c;--amber:#e0b34a;--purple:#b07cf0;
+  --red:#e0705a;--blue:#7fb2e0;--minion:#8fd19b;--skill:#ff9b78;--spirit:#8fbbe8;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--gold)}
+b{color:var(--title);font-weight:600}
+h2{font:600 1.35rem Georgia,serif;color:var(--title);margin:22px 0 8px}
+h3{font:600 1.05rem "Segoe UI",sans-serif;color:var(--gold);margin:20px 0 8px;letter-spacing:.02em}
+h4{margin:14px 0 4px;color:var(--title);font-size:.95rem}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.sub{color:var(--dim);font-size:.9rem}
+
+/* Bandeau */
+.hero{position:relative;height:300px;background:#000 url(img/hero.jpg) center 30%/cover;border-bottom:1px solid var(--gold2)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0b09f2 0%,#0c0b09b0 45%,#0c0b0920 75%),linear-gradient(0deg,#0c0b09 0%,#0c0b0900 40%)}
+.hero .in{position:absolute;z-index:1;left:26px;bottom:22px;max-width:560px}
+.hero .kick{font:600 .78rem "Segoe UI";letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font:600 2rem/1.15 Georgia,serif;color:var(--title);margin:6px 0 8px;text-shadow:0 2px 12px #000}
+.hero p{color:#d6ccb6;font-size:.95rem;margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:600 .75rem "Segoe UI";padding:3px 9px;border-radius:20px;border:1px solid var(--gold2);color:var(--title);background:#0009}
+.tag.g{border-color:#3f7a52;color:#9fe0b2}
+
+/* Onglets */
+nav.main{position:sticky;top:0;z-index:20;display:flex;background:#0f0d0a;border-bottom:1px solid var(--line)}
+nav.main button{flex:1;padding:12px 6px 10px;font:600 .9rem "Segoe UI";color:var(--dim);background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+nav.main button small{display:block;font-weight:400;font-size:.72rem;color:#7b715f}
+nav.main button.on{color:var(--title);border-bottom-color:var(--gold);background:#1a1611}
+nav.main button:hover{color:var(--title)}
+nav.subt{position:sticky;top:57px;z-index:19;display:flex;gap:4px;padding:8px 14px;background:var(--bg);border-bottom:1px solid #2a241b}
+nav.subt button{padding:6px 14px;font:600 .85rem "Segoe UI";color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+nav.subt button.on{background:var(--gold);color:#15120e;border-color:var(--gold)}
+.panel{display:none}.panel.on{display:block}
+.sp{display:none;padding:4px 18px 30px}.sp.on{display:block}
+.intro{padding:14px 18px 2px}
+.intro h2{margin-top:6px}
+
+/* Cartes */
+.card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold2);border-radius:5px;padding:10px 14px;margin:10px 0}
+.card .lbl{font:600 .78rem "Segoe UI";letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.card.tip{border-left-color:var(--blue)}.card.tip .lbl{color:var(--blue)}
+.card.new{border-left-color:var(--purple)}.card.new .lbl{color:var(--purple)}
+.card.warn{border-left-color:var(--red)}.card.warn .lbl{color:var(--red)}
+.card.me{border-left-color:var(--green)}.card.me .lbl{color:var(--green)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols .card{margin:0}
+
+/* Badges */
+.v{display:inline-block;font:600 .68rem "Segoe UI";padding:1px 6px;border-radius:3px;vertical-align:1px;margin-left:4px;white-space:nowrap}
+.v.ok{background:#1f3b29;color:#9fe0b2}
+.v.q{background:#3d2a17;color:#f0b878}
+.v.b{background:#1d2a3b;color:#9cc3ec}
+
+/* Gemmes */
+.gem{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0}
+.gem>img,.gem .noimg{width:52px;height:52px;flex:none;border-radius:6px;background:#000;border:1px solid #2c261d}
+.gem .body{flex:1;min-width:0}
+.gem .nm{font-weight:600;font-size:1rem}
+.gem .nm.s{color:var(--skill)}.gem .nm.m{color:var(--minion)}.gem .nm.e{color:var(--spirit)}
+.gem .en{color:#7b715f;font-size:.8rem;margin-left:6px}
+.gem .meta{float:right;text-align:right;font-size:.78rem;color:var(--dim);line-height:1.3}
+.gem .meta b{font-size:.95rem}
+.gem .why{font-size:.9rem;margin:3px 0 6px}
+.links{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.links .lk{font-size:.75rem;color:#7b715f}
+.sup{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;padding:2px 9px 2px 3px;border-radius:14px;background:#1f2a35;border:1px solid #34495e;color:#cfe0f0}
+.sup img{width:20px;height:20px;border-radius:50%}
+.sup.noi{padding-left:9px}
+
+/* Touches */
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center;font-size:.85rem}
+.key kbd{display:inline-block;min-width:34px;padding:3px 8px;margin-bottom:4px;font:700 1rem Consolas,monospace;color:#15120e;background:var(--gold);border-radius:4px}
+.key.auto kbd{background:#3a3226;color:var(--title)}
+
+/* Équipement */
+.gear{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.slot{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:flex;gap:10px}
+.slot img,.slot .ph{width:46px;height:46px;flex:none;object-fit:contain;background:#07060a;border:1px solid #2c261d;border-radius:5px}
+.slot .ph{display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#4e4535}
+.slot .sn{font:600 .72rem "Segoe UI";text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.slot .it{font-weight:600;color:var(--title);font-size:.9rem}
+.slot .ds{font-size:.8rem;color:var(--dim);line-height:1.35}
+.slot.key2{border-color:var(--gold2);background:#1d1810}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem}
+th{text-align:left;font:600 .78rem "Segoe UI";text-transform:uppercase;letter-spacing:.06em;color:var(--gold);border-bottom:1px solid var(--gold2);padding:6px 8px}
+td{border-bottom:1px solid #2a241b;padding:7px 8px;vertical-align:top}
+td img{width:28px;height:28px;vertical-align:middle;margin-right:6px}
+td.n{white-space:nowrap;color:var(--title);font-weight:600}
+ol.prio{counter-reset:p;list-style:none;padding:0}
+ol.prio li{counter-increment:p;padding:6px 10px 6px 40px;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:5px;margin:5px 0}
+ol.prio li::before{content:counter(p);position:absolute;left:10px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#15120e;font:700 .78rem/20px "Segoe UI";text-align:center}
+code.rx{display:block;font:15px Consolas,monospace;background:#0a0908;border:1px dashed var(--gold2);padding:9px 12px;border-radius:6px;margin:6px 0;cursor:copy;color:#f3dca5}
+code.rx.done{border-color:var(--green);color:var(--green)}
+
+/* Liste à cocher */
+.check{list-style:none;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;background:var(--panel);border:1px solid var(--line);border-radius:5px;margin:5px 0;cursor:pointer}
+.check li input{margin-top:4px;accent-color:var(--gold);width:16px;height:16px;flex:none}
+.check li.done{opacity:.5}.check li.done span{text-decoration:line-through}
+.check .act{font:600 .7rem "Segoe UI";color:var(--gold);text-transform:uppercase;margin-right:4px}
+button.reset{float:right;font:600 .72rem "Segoe UI";color:var(--dim);background:none;border:1px solid var(--line);border-radius:4px;padding:2px 8px;cursor:pointer}
+
+/* Ascendance */
+.asc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.asc .card{margin:0;text-align:center}
+.asc .stp{font:600 .7rem "Segoe UI";text-transform:uppercase;color:var(--dim)}
+.asc .nd{font:600 1rem Georgia,serif;color:var(--title);margin:4px 0}
+.asc .card{font-size:.84rem}
+
+/* Mécaniques */
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.toc a{font-size:.82rem;text-decoration:none;padding:3px 9px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text)}
+.toc a:hover{border-color:var(--gold)}
+.meca section{border-top:1px solid var(--line);padding-top:4px;margin-top:18px}
+.cur{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cur div{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:6px 8px;font-size:.85rem}
+.cur img{width:34px;height:34px;flex:none}
+.cur b{display:block;font-size:.88rem}
+dl.lex{display:grid;grid-template-columns:200px 1fr;gap:0;margin:8px 0}
+dl.lex dt{font-weight:600;color:var(--title);padding:6px 8px;border-bottom:1px solid #2a241b}
+dl.lex dt i{display:block;font-weight:400;font-style:normal;color:#7b715f;font-size:.78rem}
+dl.lex dd{margin:0;padding:6px 8px;border-bottom:1px solid #2a241b;font-size:.9rem}
+footer{color:var(--dim);font-size:.85rem}
+.retour{display:inline-block;margin-bottom:6px;font:600 .8rem "Segoe UI",sans-serif;color:var(--gold);text-decoration:none}.retour:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="in">
+    <a class="retour" href="/jeux/path-of-exile-2/">← Path of Exile 2</a>
+    <div class="kick">Path of Exile 2 · version 1.0 · guide débutant</div>
+    <h1>Sorcière Infernaliste<br>et son armée de spectres</h1>
+    <p>Tu lances deux sorts simples, tes sbires font le reste. Ensuite, des Gardes Vaal capturés deviennent ton arme principale.</p>
+    <div class="tags"><span class="tag g">Difficulté : facile</span><span class="tag">Sorcière → Infernaliste</span><span class="tag">Créatures + chaos</span><span class="tag">Arbre officiel 1.0</span></div>
+  </div>
+</header>
+
+<nav class="main" role="tablist">
+  <button data-p="p1" class="on">Phase 1<small>Acte 1 · niv. 1-15</small></button>
+  <button data-p="p2">Phase 2<small>Actes 2-3 · niv. 15-35</small></button>
+  <button data-p="p3">Phase 3<small>Actes 3-6 · cartes</small></button>
+  <button data-p="meca">Mécaniques<small>comprendre le jeu</small></button>
+  <button data-p="lex">Lexique<small>et sources</small></button>
+</nav>
+
+<!-- =================================== PHASE 1 =================================== -->
+<section class="panel on" id="p1">
+  <nav class="subt"><button data-s="comp" class="on">Compétences</button><button data-s="equip">Équipement</button><button data-s="arbre">Arbre de passifs</button><button data-s="camp">Campagne et conseils</button></nav>
+
+  <div class="sp on" data-s="comp">
+    <div class="intro" style="padding:6px 0 0"><h2>Phase 1 : le chaos tue, les squelettes protègent</h2>
+    <p>Tu tues avec deux sorts de chaos très simples. Les squelettes encaissent les coups et ajoutent des dégâts sans que tu aies à viser. C'est le plan des guides 1.0 de leveling, qui gardent ces deux sorts jusqu'à la fin de l'acte 3 <span class="v ok">1.0</span>.</p></div>
+
+    <h3>Tes touches</h3>
+    <div class="keys">
+      <div class="key"><kbd>Q</kbd><br><b>Contagion</b><br>sur un groupe</div>
+      <div class="key"><kbd>W</kbd><br><b>Drain d'essence</b><br>sur la cible contaminée</div>
+      <div class="key"><kbd>E</kbd><br><b>Exhumation</b><br>sur les cadavres</div>
+      <div class="key auto"><kbd>auto</kbd><br>Tireurs, guerriers, Essaim : invoqués une fois, ils restent</div>
+    </div>
+    <div class="card tip"><div class="lbl">La boucle de combat</div>Contagion sur le groupe → Drain d'essence sur une cible → les ennemis meurent et la contagion saute aux voisins → Exhumation sur les corps pour relever des squelettes temporaires. Tu restes en retrait, tes squelettes tiennent la ligne.</div>
+
+    <h3>Gemmes et liens</h3>
+    <p class="sub">Une gemme brute qui tombe te laisse choisir n'importe quelle compétence de son palier ou en dessous. Le chiffre « palier » indique à partir de quel palier de gemme brute la compétence est disponible.</p>
+
+    <div class="gem"><img src="img/gemmes/contagion.webp" alt=""><div class="body">
+      <div class="meta">palier <b>1</b><br>1re quête</div>
+      <div class="nm s">Contagion</div>
+      <div class="why">Pose des dégâts de chaos dans la durée. Quand la cible meurt, la contagion passe aux ennemis proches. En 1.0, elle pose aussi le nouvel affaiblissement <b>Decay</b> <span class="v ok">1.0</span>.</div>
+      <div class="links"><span class="lk">Supports :</span><span class="sup noi">Déchaînement</span><span class="sup noi">Zone agrandie</span><span class="v ok">1.0</span></div>
+    </div></div>
+
+    <div class="gem"><img src="img/gemmes/essence-drain.webp" alt=""><div class="body">
+      <div class="meta">palier <b>3</b><br>vers niv. 6</div>
+      <div class="nm s">Drain d'essence <span class="en">Essence Drain</span></div>
+      <div class="why">Un projectile qui inflige des dégâts de chaos dans la durée et te rend de la vie. Tes dégâts principaux en phase 1.</div>
+      <div class="links"><span class="lk">Supports :</span><span class="sup noi">Affliction fulgurante</span><span class="sup noi">Ricochet</span><span class="v ok">1.0</span></div>
+    </div></div>
+
+    <div class="gem"><img src="img/gemmes/skeletal-sniper.webp" alt=""><div class="body">
+      <div class="meta">palier <b>1</b></div>
+      <div class="nm m">Tireurs d'élite squelettiques <span class="en">Skeletal Sniper</span></div>
+      <div class="why">Archers squelettes permanents (ils réservent de l'Esprit). Ils tirent de loin pendant que tu bouges.</div>
+      <div class="links"><span class="lk">Supports :</span><span class="sup noi">Multishot I</span><span class="sup"><img src="img/gemmes/fire-attunement.webp" alt="">Harmonie avec le feu</span><span class="v ok">1.0</span></div>
+      <p class="sub" style="margin:4px 0 0">Plus tard : Exigences I, puis Multishot II et Exigences II.</p>
+    </div></div>
+
+    <div class="gem"><img src="img/gemmes/skeletal-warrior.webp" alt=""><div class="body">
+      <div class="meta">gratuit<br>sceptre</div>
+      <div class="nm m">Guerrier squelettique <span class="en">Skeletal Warrior</span></div>
+      <div class="why">Donné par le <b>Sceptre cliquetant</b>. Les 2 premiers guerriers ne coûtent pas d'Esprit <span class="v ok">1.0</span>. Ce sont tes « tanks » : les monstres les frappent à ta place.</div>
+      <div class="links"><span class="lk">Supports :</span><span class="sup noi">Souffre-douleur I</span><span class="sup noi">Agneau sacrificiel I</span><span class="v ok">1.0</span></div>
+    </div></div>
+
+    <div class="gem"><img src="img/gemmes/unearth.webp" alt=""><div class="body">
+      <div class="meta">palier <b>1</b></div>
+      <div class="nm m">Exhumation <span class="en">Unearth</span></div>
+      <div class="why">Relève des squelettes temporaires sur les cadavres. Ils ne coûtent pas d'Esprit, seulement du mana. Utile contre les boss : plus de corps à frapper.</div>
+      <div class="links"><span class="lk">Supports :</span><span class="sub">aucun nécessaire</span></div>
+    </div></div>
+
+    <div class="gem"><img src="img/gemmes/ravenous-swarm.webp" alt=""><div class="body">
+      <div class="meta">palier <b>4</b><br>gemme d'esprit</div>
+      <div class="nm e">Essaim vorace <span class="en">Ravenous Swarm</span></div>
+      <div class="why">Un essaim d'insectes permanent qui harcèle les ennemis autour de toi. Lance-le une fois et oublie-le. Prends-le quand tu obtiens ta première <b>gemme d'esprit brute</b> <img src="img/gemmes/uncut-spirit-gem.webp" alt="" style="width:20px;vertical-align:-5px">.</div>
+      <div class="links"><span class="lk">Supports :</span><span class="sub">aucun au début</span></div>
+    </div></div>
+
+    <div class="card"><div class="lbl">Variante OnlyFarm</div>Le guide OnlyFarm de la même ascendance joue en plus <b>Volcan</b>, <b>Orbe des orages</b> et <b>Fusillade de braises</b> en acte 1, et prend <b>Présence flétrissante</b> comme gemme d'esprit <span class="v ok">1.0</span>. Ça marche aussi, mais c'est plus de touches. Ici, on garde le minimum.</div>
+  </div>
+
+  <div class="sp" data-s="equip">
+    <h2>Équipement de l'acte 1</h2>
+    <p>En acte 1, presque tout vient du sol. Ne cherche pas la perfection : garde ce qui donne de la <b>vie</b> et des <b>résistances</b>, et ramasse les sceptres.</p>
+    <div class="gear">
+      <div class="slot"><div class="ph">⚚</div><div><div class="sn">Main principale</div><div class="it">Baguette</div><div class="ds">Une baguette « +niveau des sorts » est un bonus. Toute baguette fait l'affaire.</div></div></div>
+      <div class="slot key2"><img src="img/objets/rattling-sceptre.webp" alt=""><div><div class="sn">Main secondaire</div><div class="it">Sceptre cliquetant</div><div class="ds">Donne le Guerrier squelettique et de l'Esprit. Ne le remplace que par un sceptre avec plus d'Esprit.</div></div></div>
+      <div class="slot key2"><div class="ph">⛑</div><div><div class="sn">Casque</div><div class="it">N'importe quelle base</div><div class="ds">Avec « +1 au Niveau de toutes les Aptitudes de Créatures » : achète-le si tu le vois <span class="v ok">1.0</span>.</div></div></div>
+      <div class="slot"><img src="img/objets/robe-es.webp" alt=""><div><div class="sn">Armure</div><div class="it">Robe ou ce qui tombe</div><div class="ds">Vie, résistances. Le bouclier d'énergie (ÉS) est un bonus.</div></div></div>
+      <div class="slot"><div class="ph">✋</div><div><div class="sn">Gants</div><div class="it">Ce qui tombe</div><div class="ds">Vie, résistances.</div></div></div>
+      <div class="slot"><img src="img/objets/bottes-int.webp" alt=""><div><div class="sn">Bottes</div><div class="it">Vitesse de déplacement</div><div class="ds">10 % de vitesse de déplacement vaut plus que tout le reste.</div></div></div>
+      <div class="slot"><img src="img/objets/anneau.webp" alt=""><div><div class="sn">Anneaux ×2</div><div class="it">Résistances</div><div class="ds">Feu, froid, foudre, vie, mana.</div></div></div>
+      <div class="slot"><div class="ph">◈</div><div><div class="sn">Amulette</div><div class="it">Vie ou Esprit</div><div class="ds">+niveau des créatures si tu as la chance d'en voir une.</div></div></div>
+      <div class="slot"><div class="ph">▬</div><div><div class="sn">Ceinture</div><div class="it">Vie, résistances</div><div class="ds">La ceinture porte les emplacements de charme.</div></div></div>
+    </div>
+
+    <h3>Ce que tu cherches sur un objet, dans l'ordre</h3>
+    <ol class="prio">
+      <li><b>« + au Niveau de toutes les Aptitudes de Créatures »</b> (casque, amulette, sceptre) : tes sbires montent tous d'un niveau, c'est le meilleur bonus du build <span class="v ok">1.0</span>.</li>
+      <li><b>Esprit</b> (sceptre, amulette, armure) : plus de sbires permanents.</li>
+      <li><b>« + au Niveau des Aptitudes de Sort »</b> et niveau des sorts de chaos : utile tant que tes sorts font le travail (actes 1 à 3) <span class="v ok">1.0</span>.</li>
+      <li><b>Vie</b> et <b>résistances</b> feu, froid, foudre sur tout le reste.</li>
+      <li><b>Vitesse de déplacement</b> sur les bottes.</li>
+    </ol>
+
+    <h3>Filtre à coller chez le marchand</h3>
+    <p class="sub">Clique pour copier, ouvre un marchand, colle dans sa barre de recherche : les objets utiles s'allument. <span class="v q">à vérifier en jeu</span></p>
+    <code class="rx">"aptitudes de créatures|esprit|déplacement"</code>
+    <p class="sub">Version qui inclut aussi les niveaux de sorts (actes 1 à 3) :</p>
+    <code class="rx">"aptitudes de créatures|aptitudes de sort|esprit|déplacement"</code>
+
+    <h3>Flacons et charmes</h3>
+    <div class="cols">
+      <div class="card"><div class="lbl">Flacons</div>Un flacon de vie, un de mana. Remplace-les par la version supérieure quand elle tombe ou chez le marchand, environ tous les 10 niveaux. Ils se rechargent en tuant des monstres et se remplissent aux points de passage.</div>
+      <div class="card"><div class="lbl">Charmes</div>3 emplacements au départ, jusqu'à 6 en 1.0 <span class="v ok">1.0</span>. Un charme se déclenche tout seul dans une situation précise (gelé, étourdi, en saignement). Mets ceux que tu trouves.</div>
+    </div>
+  </div>
+
+  <div class="sp" data-s="arbre">
+    <h2>Arbre de passifs : phase 1 (17 points)</h2>
+    <p>L'arbre ci-dessous est l'<b>arbre officiel 1.0</b> (données publiées par GGG le 11/12/2026). Survole un nœud pour lire son effet, molette pour zoomer, glisser pour te déplacer. Le bouton <b>▶ Auto</b> rejoue l'ordre des points un par un.</p>
+    <div class="tree" data-phase="0"></div>
+    <h3>Ce que tu prends</h3>
+    <ol class="prio">
+      <li><b>Dégâts des sorts et des créatures</b> au départ : tes deux sorts et tes squelettes en profitent.</li>
+      <li><b>Gouvernement enhardissant</b> (Emboldening Lead) : +30 % de dégâts des créatures si tu as touché récemment. Contagion suffit à l'activer.</li>
+      <li><b>Fossoyeur</b> (Gravedigger) : tes squelettes reviennent plus vite et chaque retour te soigne.</li>
+      <li><b>Chair nécrosée</b> (Necrotised Flesh) : +40 % de vie des créatures. Tes squelettes meurent beaucoup moins.</li>
+    </ol>
+    <div class="card tip"><div class="lbl">Les nœuds « Attribut »</div>Ils donnent +5 à l'attribut de ton choix, choisi au moment où tu prends le point. Prends <b>Intelligence</b> par défaut (gemmes et équipement de Sorcière). Prends de la Force ou de la Dextérité seulement si une pièce d'équipement te le demande.</div>
+    <div class="card"><div class="lbl">Comment ce chemin a été tracé</div>Aucun guide 1.0 ne publie encore son ordre de points en texte. J'ai donc pris les notables de créatures les plus proches du départ de la Sorcière et calculé le chemin le plus court entre eux, dans les données officielles. Les notables choisis sont ceux que citent les guides (dégâts, vie, réapparition). <span class="v b">calcul sur données 1.0</span></div>
+  </div>
+
+  <div class="sp" data-s="camp">
+    <h2>Acte 1 : à faire</h2>
+    <h3>À cocher <button class="reset" data-reset="p1">tout décocher</button></h3>
+    <ul class="check" data-k="p1">
+      <li><input type="checkbox"><span>Créer une <b>Sorcière</b> (Witch), pas une Magicienne (Sorceress) : elles partent du même endroit de l'arbre, mais seule la Sorcière devient Infernaliste.</span></li>
+      <li><input type="checkbox"><span><span class="act">Début</span>Prendre Contagion à la première quête, puis Drain d'essence dès qu'une gemme brute de palier 3 tombe.</span></li>
+      <li><input type="checkbox"><span>Équiper le <b>Sceptre cliquetant</b> en main secondaire → Guerrier squelettique.</span></li>
+      <li><input type="checkbox"><span>Placer Tireurs d'élite squelettiques dès que tu as l'Esprit.</span></li>
+      <li><input type="checkbox"><span><span class="act">Boss</span>Battre le Roi des brumes (« The King in the Mists ») à Freyépine : récompense <b>+30 Esprit</b> <span class="v ok">1.0</span>.</span></li>
+      <li><input type="checkbox"><span>Prendre <b>Essaim vorace</b> avec la première gemme d'esprit brute.</span></li>
+      <li><input type="checkbox"><span>Changer de flacons vers le niveau 10.</span></li>
+      <li><input type="checkbox"><span>Ouvrir chaque marchand avec le filtre copié (onglet Équipement).</span></li>
+      <li><input type="checkbox"><span>Ramasser tout <b>Orbe de transmutation</b> et <b>Orbe d'augmentation</b> : ils servent à améliorer ton équipement (onglet Mécaniques).</span></li>
+    </ul>
+    <h3>Conseils</h3>
+    <div class="card me"><div class="lbl">Si tu meurs</div>En 1.0, un écran <b>récapitulatif de mort</b> montre ce qui t'a tué <span class="v ok">1.0</span>. Lis-le à chaque fois : 9 fois sur 10, c'est une résistance trop basse ou un coup de boss lent que tu pouvais esquiver avec la roulade (Espace).</div>
+    <div class="card tip"><div class="lbl">Positionnement</div>Laisse tes squelettes passer devant. Lance Contagion, puis recule d'un pas. Un invocateur meurt quand il est devant ses sbires.</div>
+  </div>
+</section>
+
+<!-- =================================== PHASE 2 =================================== -->
+<section class="panel" id="p2">
+  <nav class="subt"><button data-s="comp" class="on">Compétences</button><button data-s="equip">Équipement</button><button data-s="arbre">Arbre et ascendance</button><button data-s="camp">Campagne et conseils</button></nav>
+
+  <div class="sp on" data-s="comp">
+    <h2>Phase 2 : devenir Infernaliste</h2>
+    <p>Ta première épreuve d'ascendance se trouve à l'acte 2 : l'<b>Épreuve des Sekhemas</b>. Tu y choisis <b>Infernaliste</b> et tu prends <b>Vassal de K'Tash</b>, qui t'ajoute un sbire lanceur de sorts.</p>
+
+    <div class="card new"><div class="lbl">Nouveauté 1.0 · le cœur du build</div>
+      <b>Vassal de K'Tash</b> donne l'aptitude <b>Mage démoniaque</b> : un démon qui réapparaît après sa mort et lance les sorts que tu places dans sa gemme <span class="v ok">1.0</span>.
+      <p style="margin-top:6px"><b>Quels sorts lui donner :</b> aucun guide ne tranche encore <span class="v q">à vérifier</span>. Mon conseil : <b>Contagion</b>. C'est un sort de zone qui se propage tout seul, donc il n'a pas besoin d'être bien visé. Le guide OnlyFarm se demande si les bonus « +niveau des sorts » profitent au Mage : à vérifier dans la description de la gemme en jeu.</p>
+    </div>
+
+    <h3>Tes touches</h3>
+    <div class="keys">
+      <div class="key"><kbd>Q</kbd><br><b>Contagion</b></div>
+      <div class="key"><kbd>W</kbd><br><b>Drain d'essence</b></div>
+      <div class="key"><kbd>E</kbd><br><b>Exhumation</b></div>
+      <div class="key"><kbd>R</kbd><br><b>Offrande de douleur</b><br>avant chaque combat</div>
+    </div>
+
+    <h3>Nouvelles gemmes</h3>
+    <div class="gem"><div class="noimg"></div><div class="body">
+      <div class="meta">Vassal de<br>K'Tash</div>
+      <div class="nm m">Mage démoniaque <span class="en">Summon Demon Magus</span></div>
+      <div class="why">Sbire permanent. Il lance les sorts placés dans ses emplacements de soutien : une touche de moins pour toi.</div>
+      <div class="links"><span class="lk">Sorts à y placer :</span><span class="sup"><img src="img/gemmes/contagion.webp" alt="">Contagion</span><span class="v q">à vérifier</span></div>
+    </div></div>
+    <div class="gem"><img src="img/gemmes/pain-offering.webp" alt=""><div class="body">
+      <div class="meta">palier <b>5</b></div>
+      <div class="nm s">Offrande de douleur <span class="en">Pain Offering</span></div>
+      <div class="why">Pose un pic d'os près de tes sbires : ils frappent plus vite et plus fort tant qu'il tient. Lance-la avant chaque boss.</div>
+      <div class="links"><span class="lk">Supports :</span><span class="sup noi">Durée prolongée I</span><span class="sup noi">Souffre-douleur I</span><span class="v ok">1.0</span></div>
+    </div></div>
+    <div class="gem"><img src="img/gemmes/raging-spirits.webp" alt=""><div class="body">
+      <div class="meta">palier <b>4</b></div>
+      <div class="nm m">Esprits enragés <span class="en">Raging Spirits</span></div>
+      <div class="why">Des crânes enflammés apparaissent tout seuls et foncent sur les ennemis. Dégâts gratuits.</div>
+      <div class="links"><span class="lk">Supports :</span><span class="sup"><img src="img/gemmes/last-gasp.webp" alt="">Dernier soupir</span><span class="sup"><img src="img/gemmes/fire-attunement.webp" alt="">Harmonie avec le feu</span><span class="v ok">1.0</span></div>
+    </div></div>
+  </div>
+
+  <div class="sp" data-s="equip">
+    <h2>Équipement des actes 2 et 3</h2>
+    <p>À partir d'ici, tes sbires deviennent ta source de dégâts. Les bonus de créatures passent devant ceux des sorts <span class="v ok">1.0</span>.</p>
+    <div class="gear">
+      <div class="slot key2"><img src="img/objets/rattling-sceptre.webp" alt=""><div><div class="sn">Sceptre</div><div class="it">Le plus d'Esprit possible</div><div class="ds">Puis « +niveau des créatures ». Les sceptres des marchands valent le coup d'œil à chaque ville <span class="v ok">1.0</span>.</div></div></div>
+      <div class="slot"><img src="img/objets/focus.webp" alt=""><div><div class="sn">Autre main</div><div class="it">Baguette ou focus</div><div class="ds">Si le sceptre passe en main principale : un focus (bouclier d'énergie) ou un bouclier.</div></div></div>
+      <div class="slot key2"><div class="ph">⛑</div><div><div class="sn">Casque</div><div class="it">+1 niveau des créatures</div><div class="ds">Priorité absolue. Tiare ou circlet : base de bouclier d'énergie.</div></div></div>
+      <div class="slot key2"><div class="ph">◈</div><div><div class="sn">Amulette</div><div class="it">+1 niveau des créatures, Esprit</div><div class="ds">L'un ou l'autre est déjà excellent.</div></div></div>
+      <div class="slot"><img src="img/objets/robe-es.webp" alt=""><div><div class="sn">Armure</div><div class="it">Vie, résistances, Esprit</div><div class="ds">Certaines robes uniques donnent beaucoup d'Esprit (voir Mécaniques).</div></div></div>
+      <div class="slot"><img src="img/objets/bottes-int.webp" alt=""><div><div class="sn">Bottes</div><div class="it">Déplacement + résistances</div><div class="ds">Garde au moins 10 % de vitesse.</div></div></div>
+    </div>
+    <h3>Charmes conseillés</h3>
+    <table>
+      <tr><th>Charme</th><th>Quand il se déclenche</th><th>Pourquoi</th></tr>
+      <tr><td class="n"><img src="img/objets/charm-thawing.webp" alt="">Charme de dégel</td><td>quand tu es gelé</td><td>Être gelé = ne plus bouger = mourir. Le premier à mettre.</td></tr>
+      <tr><td class="n"><img src="img/objets/charm-stone.webp" alt="">Charme de pierre</td><td>quand tu es étourdi</td><td>Les gros coups de boss étourdissent.</td></tr>
+      <tr><td class="n"><img src="img/objets/charm-staunching.webp" alt="">Charme de cicatrisation</td><td>quand tu saignes</td><td>Le saignement fait mal si tu cours.</td></tr>
+    </table>
+    <p class="sub">Charmes cités par le guide 1.0 de l'Infernaliste <span class="v ok">1.0</span>. Les noms français viennent de poe2db.</p>
+    <h3>Uniques de leveling cités</h3>
+    <p>Un guide 1.0 cite ces uniques comme bonus si tu les trouves : <b>Carrion Call</b>, <b>Trenchtimbre</b>, <b>Bones of Ullr</b>, <b>Goldrim</b>, <b>Enfolding Dawn</b>. Leurs effets 1.0 ne sont pas encore confirmés <span class="v q">à vérifier</span>. Ne les achète pas exprès.</p>
+  </div>
+
+  <div class="sp" data-s="arbre">
+    <h2>Arbre de passifs : phase 2 (+23 points, 40 au total)</h2>
+    <div class="tree" data-phase="1"></div>
+    <h3>Ce que tu prends</h3>
+    <ol class="prio">
+      <li><b>Déchus implacables</b> (Relentless Fallen) : tes sbires et toi bougez plus vite, et tes sbires frappent plus vite.</li>
+      <li><b>Essaim mortel</b> (Deadly Swarm) : +15 % de dégâts des créatures.</li>
+      <li><b>Morts agités</b> (Restless Dead) : réapparition 25 % plus rapide.</li>
+      <li><b>Chair cristalline</b> (Crystalline Flesh) : résistances élémentaires de tes sbires. Sans elles, tes squelettes fondent à partir de l'acte 3.</li>
+      <li><b>Camaraderie</b> (Comradery) et ses trois nœuds de dégâts : +75 % de dégâts des créatures au total.</li>
+    </ol>
+
+    <h2>Ascendance Infernaliste</h2>
+    <p>8 points au total, par paires de 2, gagnés dans les épreuves d'ascendance <span class="v ok">1.0</span>. Clique sur <b>Ascendance</b> dans l'arbre pour la voir.</p>
+    <div class="asc">
+      <div class="card"><div class="stp">Épreuve 1 · acte 2</div><div class="nd">Vassal de K'Tash</div>Mage démoniaque <span class="v ok">1.0</span><br><span class="sub">+ Dégâts des créatures</span></div>
+      <div class="card"><div class="stp">Épreuve 2 · acte 3</div><div class="nd">Chair altérée</div>une partie des dégâts physiques, de froid et de foudre subis est prise en feu<br><span class="sub">+ Vie</span></div>
+      <div class="card"><div class="stp">Épreuve 3 · niv. 60+</div><div class="nd">Volonté de Beidat</div>réserve 33 % de ta vie, +1 Esprit par 25 vie max<br><span class="sub">+ Vie</span></div>
+      <div class="card" style="border-left-color:var(--green)"><div class="stp">Épreuve 4 · niv. 75+</div><div class="nd">Molosse infernal fidèle</div>un chien de feu permanent avec une commande<br><span class="sub">+ Vie des créatures</span></div>
+    </div>
+    <div class="card me"><div class="lbl">Où je contredis les guides</div>Le seul guide 1.0 qui donne un ordre (Icy Veins, repris par PoE Vault) prend <b>Main de Beidat</b> en 4e. Mais Main et Volonté réservent chacune 33 % de ta vie : avec les deux, il ne te reste qu'un tiers de ta vie, compensé par du bouclier d'énergie. Pour un débutant, c'est risqué. Je propose le <b>Molosse infernal fidèle</b> : un sbire de plus et toute ta vie. Le bouton <b>Variante</b> de l'arbre montre le choix des guides.</div>
+    <div class="card"><div class="lbl">Texte officiel de Chair altérée</div>D'après les données officielles 1.0 : <b>15 % des dégâts physiques</b> et <b>20 % des dégâts de froid et de foudre</b> subis sont pris comme des dégâts de feu. Maxroll donne un autre texte (conversion en chaos), qui date d'avant la 1.0. Conséquence pratique : monte ta <b>résistance au feu au maximum</b>, elle te protège alors contre une bonne partie de tous les coups.</div>
+  </div>
+
+  <div class="sp" data-s="camp">
+    <h2>Actes 2 et 3 : à faire</h2>
+    <h3>À cocher <button class="reset" data-reset="p2">tout décocher</button></h3>
+    <ul class="check" data-k="p2">
+      <li><input type="checkbox"><span><span class="act">Acte 2</span>Battre <b>Balbala la Traîtresse</b> : elle donne la <b>Barya de Balbala</b>, qui ouvre l'Épreuve des Sekhemas (zone de niveau 22) <span class="v ok">1.0</span>.</span></li>
+      <li><input type="checkbox"><span>Réussir l'Épreuve des Sekhemas → <b>Infernaliste</b> → Dégâts des créatures + <b>Vassal de K'Tash</b>.</span></li>
+      <li><input type="checkbox"><span>Placer Contagion dans la gemme du Mage démoniaque.</span></li>
+      <li><input type="checkbox"><span>Vallée des Titans, quête du Médaillon : <b>+1 emplacement de charme</b> et +30 % de charges de charme <span class="v ok">1.0</span>.</span></li>
+      <li><input type="checkbox"><span>Équiper Charme de dégel, de pierre, de cicatrisation.</span></li>
+      <li><input type="checkbox"><span><span class="act">Acte 3</span>Battre <b>Xyclucian, la Chimère</b> : elle donne l'<b>Ultimatum inscrit chimérique</b>, qui ouvre l'Épreuve du Chaos <span class="v ok">1.0</span>.</span></li>
+      <li><input type="checkbox"><span>Réussir l'Épreuve du Chaos → Vie + <b>Chair altérée</b>.</span></li>
+      <li><input type="checkbox"><span>Monter la résistance au feu à 75 % dès que possible.</span></li>
+    </ul>
+    <h3>Réussir les épreuves</h3>
+    <div class="cols">
+      <div class="card"><div class="lbl">Sekhemas (acte 2)</div>Tu as une barre d'<b>Honneur</b> en plus de ta vie : si elle tombe à zéro, l'épreuve s'arrête. Elle ne se soigne presque pas. Évite les malus « Chair affaiblie » et « Orbe de négation » quand on te propose un choix <span class="v ok">1.0</span>. Les reliques qui montent la résistance de l'Honneur aident beaucoup.</div>
+      <div class="card"><div class="lbl">Chaos (acte 3)</div>Tu choisis des « Tribulations » qui se cumulent : prends les plus légères. Xyclucian frappe en <b>feu et froid</b> : monte ces deux résistances avant d'y aller <span class="v ok">1.0</span>.</div>
+    </div>
+    <div class="card warn"><div class="lbl">Désaccord entre sources</div>Maxroll et RankedBoost ne décrivent pas pareil ce qu'il faut pour les deux premiers points (épreuve complète ou premiers étages). Dans les deux cas, ta première épreuve réussie te donne l'ascendance.</div>
+  </div>
+</section>
+
+<!-- =================================== PHASE 3 =================================== -->
+<section class="panel" id="p3">
+  <nav class="subt"><button data-s="comp" class="on">Compétences</button><button data-s="equip">Équipement</button><button data-s="arbre">Arbre de passifs</button><button data-s="camp">Campagne et conseils</button></nav>
+
+  <div class="sp on" data-s="comp">
+    <h2>Phase 3 : l'armée de spectres</h2>
+    <p>À <b>Utzaal</b> (acte 3), tu captures des <b>Gardes Vaal</b> avec <b>Adjonction spectrale</b>. Ils deviennent ta source de dégâts principale <span class="v ok">1.0</span>. Contagion et Drain d'essence passent au second plan : tu peux les garder pour le nettoyage.</p>
+
+    <div class="card"><div class="lbl">Comment capturer un spectre</div>
+      <ol style="margin:4px 0">
+        <li>Équipe la gemme <b>Adjonction spectrale</b> sur une touche.</li>
+        <li>Tue un <b>Garde Vaal</b> à Utzaal. Il en existe plusieurs : prends celui qui <b>lance des bombes</b>, pas le guerrier au corps à corps ni l'archer.</li>
+        <li>Utilise Adjonction spectrale sur son cadavre : il devient ton spectre permanent.</li>
+        <li>Chaque spectre réserve de l'Esprit. Le coût s'affiche quand tu captures : regarde-le en jeu, les sources donnent 32, 50 ou 53 Esprit <span class="v q">à vérifier</span>.</li>
+      </ol>
+      Vise 3 à 5 spectres selon ton Esprit, en gardant Essaim vorace et Esprits enragés.
+    </div>
+
+    <h3>Tes touches</h3>
+    <div class="keys">
+      <div class="key"><kbd>Q</kbd><br><b>Offrande de douleur</b></div>
+      <div class="key"><kbd>W</kbd><br><b>Exhumation</b></div>
+      <div class="key"><kbd>E</kbd><br><b>Contagion</b><br>nettoyage</div>
+      <div class="key auto"><kbd>auto</kbd><br>Spectres, Mage, Mages de l'orage, Essaim</div>
+    </div>
+
+    <h3>Gemmes de la phase finale</h3>
+    <div class="gem"><img src="img/gemmes/bind-spectre.webp" alt=""><div class="body">
+      <div class="meta">palier <b>7</b></div>
+      <div class="nm m">Adjonction spectrale <span class="en">Bind Spectre</span></div>
+      <div class="why">Transforme un monstre tué en sbire permanent qui garde ses attaques. Garde Vaal (Utzaal) : le choix des guides 1.0.</div>
+      <div class="links"><span class="lk">Supports :</span><span class="sup noi">Souffre-douleur I</span><span class="sub">en attendant mieux</span><span class="v q">à vérifier</span></div>
+    </div></div>
+    <div class="gem"><img src="img/gemmes/skeletal-storm-mage.webp" alt=""><div class="body">
+      <div class="meta">palier <b>11</b></div>
+      <div class="nm m">Mages de l'orage squelettiques <span class="en">Skeletal Storm Mage</span></div>
+      <div class="why">Électrocutent les ennemis : ils subissent plus de dégâts de tous tes sbires. En 1.0, leur bonus de vitesse d'incantation aux sbires passe de 30 % à 20 % <span class="v ok">1.0</span>.</div>
+      <div class="links"><span class="lk">Supports :</span><span class="sup noi">Choc</span><span class="sup noi">Suramplification</span><span class="v ok">1.0</span></div>
+    </div></div>
+    <div class="gem"><img src="img/gemmes/raging-spirits.webp" alt=""><div class="body">
+      <div class="meta">palier <b>4</b></div>
+      <div class="nm m">Esprits enragés</div>
+      <div class="links"><span class="lk">Supports :</span><span class="sup"><img src="img/gemmes/last-gasp.webp" alt="">Dernier soupir</span><span class="sup"><img src="img/gemmes/fire-attunement.webp" alt="">Harmonie avec le feu</span></div>
+    </div></div>
+    <div class="gem"><img src="img/gemmes/ravenous-swarm.webp" alt=""><div class="body">
+      <div class="meta">palier <b>4</b></div><div class="nm e">Essaim vorace</div><div class="why">On le garde tant que l'Esprit suit. C'est le premier à retirer s'il manque de l'Esprit pour un spectre.</div>
+    </div></div>
+
+    <div class="card warn"><div class="lbl">Spectres moins forts en 1.0</div>En 1.0, les spectres font environ 55 % de dégâts en moins au niveau de gemme 20 (correction d'un bug). Le Garde Vaal reste recommandé par deux guides 1.0. Si tes spectres te semblent mous plus tard, c'est la cause, pas ton build.</div>
+  </div>
+
+  <div class="sp" data-s="equip">
+    <h2>Équipement de fin de campagne</h2>
+    <table>
+      <tr><th>Pièce</th><th>Ce que tu cherches</th></tr>
+      <tr><td class="n"><img src="img/objets/rattling-sceptre.webp" alt="">Sceptre</td><td>+1 à +4 niveaux des créatures (le meilleur mod du jeu pour toi), puis % d'Esprit, puis dégâts des alliés.</td></tr>
+      <tr><td class="n">Casque</td><td>+2 niveaux des créatures dès le niveau 50 (exemple OnlyFarm : Tiare en jade, 73 de bouclier d'énergie) <span class="v ok">1.0</span>.</td></tr>
+      <tr><td class="n">Amulette</td><td>+niveaux des créatures, Esprit.</td></tr>
+      <tr><td class="n"><img src="img/objets/robe-es.webp" alt="">Armure</td><td>Esprit si possible, vie, résistances.</td></tr>
+      <tr><td class="n">Autre main</td><td>Bouclier : il bloque passivement, même sans lever le bouclier.</td></tr>
+      <tr><td class="n">Anneaux, gants, ceinture</td><td>Résistances jusqu'à 75 % partout, puis vie.</td></tr>
+    </table>
+    <div class="card tip"><div class="lbl">Fabriquer ses rares</div>Sur une bonne base trouvée au sol : <b>Orbe de transmutation</b> → <b>Orbe d'augmentation</b> → <b>Orbe royal</b>. Tu obtiens un rare à 3 propriétés pour presque rien. Ensuite, des <b>Orbes exaltés</b> pour ajouter des propriétés. Le détail est dans l'onglet Mécaniques.</div>
+    <h3>Filtre marchand de fin de campagne</h3>
+    <code class="rx">"aptitudes de créatures|esprit|déplacement"</code>
+  </div>
+
+  <div class="sp" data-s="arbre">
+    <h2>Arbre de passifs : phase 3 (+39 points, 79 au total)</h2>
+    <div class="tree" data-phase="2"></div>
+    <h3>Ce que tu prends</h3>
+    <ol class="prio">
+      <li><b>Essaim grandissant</b> (Growing Swarm) : zone d'effet et recharge de tes sbires.</li>
+      <li><b>Énergie à l'état pur</b> (Pure Energy) : +30 % de bouclier d'énergie, au passage.</li>
+      <li><b>Commandant profane</b> (Profane Commander) : +4 % d'Esprit et une Présence plus grande.</li>
+      <li><b>Raccommodage ignoble</b> (Vile Mending) : tes sbires se soignent tout seuls.</li>
+      <li><b>Dead can Dance</b> et <b>Mort ambulante</b> (Living Death) : vie, évasion et résistances des sbires.</li>
+      <li><b>Sacrifice de soi</b> (Self Sacrificing) : +20 % d'efficacité de réservation pour tes sbires, donc de quoi ajouter un spectre.</li>
+    </ol>
+    <div class="card"><div class="lbl">Après le point 79</div>Fin de campagne, tu auras plus de points. Les prochaines cibles logiques : <b>Licking Wounds</b>, <b>Grip of Evil</b>, et les nœuds de vie près de ton chemin. Le fichier <code>arbre/build.js</code> se met à jour facilement quand les guides 1.0 publieront leurs arbres.</div>
+  </div>
+
+  <div class="sp" data-s="camp">
+    <h2>Actes 3 à 6 et premières cartes</h2>
+    <h3>À cocher <button class="reset" data-reset="p3">tout décocher</button></h3>
+    <ul class="check" data-k="p3">
+      <li><input type="checkbox"><span><span class="act">Acte 3</span>Battre <b>Ignagduk, la sorcière des marais</b> : un objet à <b>+30 Esprit</b>.</span></li>
+      <li><input type="checkbox"><span>Utzaal : capturer le premier Garde Vaal (celui qui lance des bombes).</span></li>
+      <li><input type="checkbox"><span>Monter à 3-5 Gardes Vaal selon ton Esprit.</span></li>
+      <li><input type="checkbox"><span><span class="act">Acte 4</span>Ajouter Mages de l'orage squelettiques.</span></li>
+      <li><input type="checkbox"><span><span class="act">Actes 5-6</span>Nouveaux en 1.0 : 24 zones, 18 boss <span class="v ok">1.0</span>. Leurs récompenses de quête ne sont pas encore documentées <span class="v q">à vérifier</span>.</span></li>
+      <li><input type="checkbox"><span>3e épreuve (Sekhemas niv. 60+ avec une Barya de djinn, ou Chaos niv. 65+) → <b>Volonté de Beidat</b>.</span></li>
+      <li><input type="checkbox"><span>4e épreuve (niv. 75+, avec boss final de l'épreuve) → <b>Molosse infernal fidèle</b>.</span></li>
+      <li><input type="checkbox"><span>Fin de campagne : récupérer la première Pierre de passage (waystone) et ouvrir l'Atlas.</span></li>
+    </ul>
+    <div class="card me"><div class="lbl">Et après la campagne ?</div>OnlyFarm propose ensuite de passer en <b>Liche, squelettes de givre</b> pour la fin de jeu. Ce guide reste sur l'Infernaliste à spectres, qui suffit largement pour découvrir les cartes. On en reparlera quand les guides 1.0 auront été testés.</div>
+  </div>
+</section>
+
+<!-- =================================== MÉCANIQUES =================================== -->
+<section class="panel meca" id="meca">
+  <div class="intro">
+    <h2>Comprendre le jeu</h2>
+    <p>Les mécaniques que tu croiseras pendant la campagne, expliquées pour un débutant. Étiquettes : <span class="v ok">1.0</span> confirmé par une source 1.0 · <span class="v b">base du jeu</span> fonctionnement inchangé depuis l'accès anticipé · <span class="v q">à vérifier</span> non confirmé.</p>
+    <div class="toc">
+      <a href="#m-esprit">Esprit</a><a href="#m-sbires">Sbires</a><a href="#m-gemmes">Gemmes</a><a href="#m-def">Défense</a><a href="#m-flac">Flacons et charmes</a><a href="#m-asc">Ascendance</a><a href="#m-camp">Campagne</a><a href="#m-orbes">Orbes</a><a href="#m-mort">Mort et respec</a><a href="#m-fin">Fin de jeu</a><a href="#m-new">Nouveautés 1.0</a>
+    </div>
+  </div>
+  <div style="padding:0 18px 30px">
+
+  <section id="m-esprit"><h2>L'Esprit : la monnaie de tes sbires</h2>
+    <p>L'<b>Esprit</b> est une deuxième réserve, à côté du mana. Tu pars de <b>0</b>. Chaque sbire <b>permanent</b> (squelettes invoqués, spectres, Mage démoniaque, Essaim) en <b>réserve</b> une partie tant qu'il existe <span class="v ok">1.0</span>. Les sbires <b>temporaires</b> (Exhumation) ne coûtent que du mana.</p>
+    <ul>
+      <li><b>D'où il vient :</b> environ <b>100 Esprit</b> au total grâce aux boss et quêtes de campagne <span class="v ok">1.0</span>. Exemples : Roi des brumes (acte 1) +30, Ignagduk (acte 3) +30, Bénédiction d'Uthred +10.</li>
+      <li><b>Sur l'équipement :</b> sceptres, amulettes et armures peuvent en donner <span class="v ok">1.0</span>. Un sceptre se porte en main secondaire, ou en main principale avec un bouclier. Deux sceptres à la fois : impossible.</li>
+      <li><b>Uniques à Esprit :</b> robes Aubétreinte (+100), Mante animique (+75), Étreinte du Paria (+50) ; amulette Talisman pierre de lynx (+30-35).</li>
+      <li><b>Réduire le coût :</b> monter le niveau de la gemme baisse sa réservation. Le notable Sacrifice de soi (phase 3) aussi <span class="v ok">1.0</span>.</li>
+      <li><b>Si tu n'en as pas assez :</b> la compétence ne s'active pas. Retire Essaim vorace en premier.</li>
+    </ul>
+  </section>
+
+  <section id="m-sbires"><h2>Les sbires (créatures)</h2>
+    <p>En français, le jeu appelle les sbires des <b>Créatures</b> : « Aptitudes de Créatures » veut dire « compétences de sbires ».</p>
+    <ul>
+      <li><b>Permanents :</b> ils restent jusqu'à leur mort, puis <b>réapparaissent</b> seuls après quelques secondes (7,5 s maximum pour la plupart, 15 s pour un compagnon) <span class="v q">à vérifier</span>. Les notables « réapparition » de ton arbre raccourcissent ce délai.</li>
+      <li><b>Temporaires :</b> ils durent quelques secondes et ne réservent pas d'Esprit.</li>
+      <li><b>Niveau des sbires :</b> il suit le niveau de leur gemme. Un « +1 au niveau des Aptitudes de Créatures » monte tous tes sbires d'un coup : c'est pour ça que c'est le meilleur bonus <span class="v b">base du jeu</span>.</li>
+      <li><b>Commandes :</b> certains sbires ont une <b>aptitude de commande</b>, une attaque spéciale que tu déclenches avec une touche. En 1.0, le Molosse infernal en reçoit une : il charge et explose <span class="v ok">1.0</span>.</li>
+      <li><b>Présence :</b> la zone autour de toi où tes bonus d'alliés s'appliquent. Reste près de tes sbires pour qu'ils en profitent <span class="v b">base du jeu</span>.</li>
+      <li><b>En 1.0, les sbires ne vagabondent plus</b> quand ils n'ont rien à faire <span class="v ok">1.0</span>.</li>
+      <li><b>Changements 1.0 :</b> Clerc squelettique moins fort (−20 % de dégâts subis par les sbires au lieu de −40 %), Ravageur squelettique affaibli, Exhumation : +30 % de vitesse d'attaque au lieu de +50 % <span class="v ok">1.0</span>.</li>
+    </ul>
+  </section>
+
+  <section id="m-gemmes"><h2>Les gemmes</h2>
+    <div class="cols">
+      <div class="card"><div class="lbl"><img src="img/gemmes/uncut-skill-gem.webp" alt="" style="width:22px;vertical-align:-6px"> Gemme d'aptitude brute</div>Clic droit dessus : tu choisis <b>n'importe quelle compétence</b> de son palier ou en dessous. Il n'y a pas de gemme « qui tombe toute faite » à attendre <span class="v b">base du jeu</span>.</div>
+      <div class="card"><div class="lbl"><img src="img/gemmes/uncut-support-gem.webp" alt="" style="width:22px;vertical-align:-6px"> Gemme de soutien brute</div>Même principe pour les supports. Un support se place dans une compétence et modifie son fonctionnement.</div>
+    </div>
+    <ul>
+      <li><b>Emplacements de soutien :</b> une compétence a peu d'emplacements au départ. L'<b>Orbe de joaillier mineur</b> passe une gemme à 3 emplacements <span class="v ok">1.0</span>. Les versions supérieures en ajoutent d'autres.</li>
+      <li><b>Monter une gemme :</b> les gemmes gagnent des niveaux avec des gemmes brutes de palier supérieur. Le niveau demande un niveau de personnage et des attributs (Intelligence surtout).</li>
+      <li><b>Qualité :</b> le <b>Prisme de lapidaire</b> améliore la qualité d'une gemme.</li>
+      <li><b>Le Bossu</b> (The Hooded One) peut, contre de l'or, transformer une gemme en gemme brute du même palier : utile pour changer de compétence <span class="v ok">1.0</span>.</li>
+      <li><b>Supports :</b> on ne peut pas mettre deux fois le même support sur une compétence <span class="v b">base du jeu</span>. Les retirés en 1.0 : supports Saignement, Poison, Volatilité, Catharsis <span class="v ok">1.0</span>.</li>
+    </ul>
+  </section>
+
+  <section id="m-def"><h2>Survivre</h2>
+    <ul>
+      <li><b>Résistances :</b> feu, froid et foudre plafonnent à <b>75 %</b>. Ton objectif est 75 % partout, tout le temps. Le chaos est un bonus. Une résistance basse est la première cause de mort <span class="v b">base du jeu</span>.</li>
+      <li><b>Pénalité :</b> tes résistances baissent à certaines étapes de la campagne et en fin de jeu. Les valeurs 1.0 ne sont pas encore publiées <span class="v q">à vérifier</span>. Regarde ta fiche personnage (touche C) après chaque acte.</li>
+      <li><b>Vie et bouclier d'énergie (ÉS) :</b> l'ÉS absorbe les coups avant la vie et se recharge tout seul si tu n'es pas touché pendant quelques secondes. La vie ne revient qu'avec flacons, régénération et vol de vie.</li>
+      <li><b>Roulade (Espace) :</b> te sort d'un encerclement et évite les coups lents qu'on voit venir. Les gros coups de boss s'annoncent : roule dès que tu vois l'animation.</li>
+      <li><b>Étourdissement :</b> une jauge se remplit quand tu prends des coups. Pleine, tu es étourdi et ne peux plus agir un instant. Le Charme de pierre aide.</li>
+      <li><b>Altérations :</b> brûlure (feu), gel (froid, tu ne bouges plus), choc (foudre, tu prends plus de dégâts), poison et saignement. Les charmes en retirent certaines.</li>
+      <li><b>Decay</b> (nouveau en 1.0) : un affaiblissement de chaos posé par Contagion, Drain d'essence et Rituel profane <span class="v ok">1.0</span>. 12 nouveaux passifs de la zone Sorcière le renforcent. Sa valeur exacte n'est pas publiée <span class="v q">à vérifier</span>.</li>
+      <li><b>Exposition</b> (un malus de résistance que posent certains monstres) : passe de −20 % à −30 % en 1.0 <span class="v ok">1.0</span>.</li>
+    </ul>
+  </section>
+
+  <section id="m-flac"><h2>Flacons et charmes</h2>
+    <ul>
+      <li><b>Flacons :</b> ils se rechargent en tuant et se remplissent aux points de passage <span class="v b">base du jeu</span>. Bois avant d'être bas en vie, pas après.</li>
+      <li><b>Charmes :</b> ils se déclenchent tout seuls dans une situation précise et consomment des charges. Le nombre d'emplacements passe de 3 à <b>6</b> en 1.0 <span class="v ok">1.0</span>. La ceinture et une quête de l'acte 2 en donnent.</li>
+      <li><b>Qualité :</b> la <b>Bulle de souffleur de verre</b> améliore un flacon.</li>
+    </ul>
+  </section>
+
+  <section id="m-asc"><h2>L'ascendance</h2>
+    <table>
+      <tr><th>Points</th><th>Comment</th><th>Où, quand</th></tr>
+      <tr><td class="n">1-2</td><td>Première épreuve réussie (Sekhemas ou Chaos)</td><td>Sekhemas : acte 2, Barya de Balbala, zone niv. 22</td></tr>
+      <tr><td class="n">3-4</td><td>Épreuve du Chaos</td><td>Acte 3, Ultimatum inscrit chimérique (boss Xyclucian)</td></tr>
+      <tr><td class="n">5-6</td><td>Sekhemas niv. 60+ (3 étages) ou Chaos niv. 65+ (10 manches)</td><td>Fin de campagne, Barya de djinn ou Ultimatum inscrit</td></tr>
+      <tr><td class="n">7-8</td><td>Les mêmes, avec le boss final de l'épreuve</td><td>Sekhemas niv. 75+ (4 étages) ou Chaos niv. 65+ avec 3 fragments</td></tr>
+    </table>
+    <p class="sub">Source : Maxroll 1.0 <span class="v ok">1.0</span>. Il n'y a pas d'épreuve à l'acte 4.</p>
+  </section>
+
+  <section id="m-camp"><h2>La campagne 1.0</h2>
+    <ul>
+      <li><b>6 actes</b> en 1.0 : les actes 5 et 6 sont nouveaux (24 zones, 18 boss), les Interludes de l'accès anticipé sont supprimés <span class="v ok">1.0</span>.</li>
+      <li>L'expérience a été ajustée pour éviter d'être en retard sur le niveau des monstres <span class="v ok">1.0</span>. Si un boss te bloque, refais une zone ou deux : 2 niveaux changent beaucoup.</li>
+      <li>Certaines quêtes donnent des <b>points de passif</b>, de l'<b>Esprit</b> ou des <b>résistances</b> permanents. Ne les saute pas : le journal de quêtes (touche U) les signale.</li>
+      <li><b>Bonus de campagne connus :</b> Vallée des Titans (acte 2) : +1 emplacement de charme et +30 % de charges <span class="v ok">1.0</span>.</li>
+    </ul>
+  </section>
+
+  <section id="m-orbes"><h2>Les orbes (la monnaie du jeu)</h2>
+    <p>Il n'y a pas de pièces : on échange et on fabrique avec des orbes. Voici celles que tu trouveras en campagne.</p>
+    <div class="cur">
+      <div><img src="img/monnaie/orb-of-transmutation.webp" alt=""><span><b>Orbe de transmutation</b>objet normal → magique (1 propriété)</span></div>
+      <div><img src="img/monnaie/orb-of-augmentation.webp" alt=""><span><b>Orbe d'augmentation</b>ajoute une propriété à un objet magique</span></div>
+      <div><img src="img/monnaie/regal-orb.webp" alt=""><span><b>Orbe royal</b>magique → rare, en ajoutant une propriété</span></div>
+      <div><img src="img/monnaie/exalted-orb.webp" alt=""><span><b>Orbe exalté</b>ajoute une propriété à un rare. Sert aussi d'unité de prix entre joueurs</span></div>
+      <div><img src="img/monnaie/orb-of-alchemy.webp" alt=""><span><b>Orbe d'alchimie</b>normal ou magique → rare à 4 propriétés</span></div>
+      <div><img src="img/monnaie/chaos-orb.webp" alt=""><span><b>Orbe du chaos</b>retire une propriété au hasard d'un rare et en ajoute une</span></div>
+      <div><img src="img/monnaie/divine-orb.webp" alt=""><span><b>Orbe divin</b>relance les chiffres des propriétés. Précieuse : garde-la</span></div>
+      <div><img src="img/monnaie/vaal-orb.webp" alt=""><span><b>Orbe vaal</b>corrompt un objet : résultat imprévisible, objet ensuite figé</span></div>
+      <div><img src="img/monnaie/artificers-orb.webp" alt=""><span><b>Orbe d'artificier</b>ajoute une châsse à une armure ou arme martiale</span></div>
+      <div><img src="img/monnaie/lesser-jewellers-orb.webp" alt=""><span><b>Orbe de joaillier mineur</b>passe une gemme à 3 emplacements de soutien</span></div>
+      <div><img src="img/monnaie/gemcutters-prism.webp" alt=""><span><b>Prisme de lapidaire</b>qualité d'une gemme</span></div>
+      <div><img src="img/monnaie/arcanists-etcher.webp" alt=""><span><b>Gravelet de l'arcaniste</b>qualité d'un sceptre, d'une baguette ou d'un bâton</span></div>
+      <div><img src="img/monnaie/armourers-scrap.webp" alt=""><span><b>Ferraille d'armurier</b>qualité d'une armure</span></div>
+      <div><img src="img/monnaie/glassblowers-bauble.webp" alt=""><span><b>Bulle de souffleur de verre</b>qualité d'un flacon</span></div>
+      <div><img src="img/monnaie/scroll-of-wisdom.webp" alt=""><span><b>Parchemin de sagesse</b>identifie un objet</span></div>
+      <div><img src="img/monnaie/gold.webp" alt=""><span><b>Or</b>marchands, Bossu (respec, gemmes)</span></div>
+    </div>
+    <p class="sub">Effets : textes officiels français (poe2db).</p>
+    <div class="card tip"><div class="lbl">Recette du débutant</div>1. Trouve une base qui t'intéresse (le filtre de butin la met en évidence). 2. <b>Transmutation</b> → <b>Augmentation</b> → <b>Royal</b>. 3. Si le résultat est bon, <b>Exalté</b> pour une propriété de plus. Ne gaspille pas d'Exaltés sur des bases de bas niveau : en campagne, l'objet sera remplacé vite <span class="v ok">1.0</span>.</div>
+  </section>
+
+  <section id="m-mort"><h2>Mourir, respec et confort</h2>
+    <ul>
+      <li><b>Récapitulatif de mort</b> (nouveau en 1.0) : un écran montre ce qui t'a tué et suggère quoi corriger <span class="v ok">1.0</span>.</li>
+      <li><b>En campagne,</b> mourir te renvoie au dernier point de contrôle, sans autre perte. En fin de jeu, mourir dans une carte fait perdre la carte et de l'expérience <span class="v b">base du jeu</span>.</li>
+      <li><b>Respec :</b> le <b>Bossu</b> (The Hooded One), au campement de Clearfell, rembourse des points de passif contre de l'or. Le prix monte avec le nombre de points <span class="v b">base du jeu</span>. Les personnages venus de l'accès anticipé ont eu un remboursement gratuit de l'arbre en 1.0 <span class="v ok">1.0</span>.</li>
+      <li><b>Filtre de butin :</b> FilterBlade (filterblade.xyz, filtres de NeverSink) cache les objets inutiles et met en évidence les bons. Pour débuter, prends le niveau de rigueur le plus bas <span class="v q">à vérifier en 1.0</span>.</li>
+      <li><b>Vendre :</b> vends les objets magiques et rares inutiles aux marchands pour de l'or.</li>
+    </ul>
+  </section>
+
+  <section id="m-fin"><h2>Après la campagne : les cartes</h2>
+    <ul>
+      <li>La fin de jeu se joue sur l'<b>Atlas</b> avec des <b>Pierres de passage</b> (waystones) : chaque pierre ouvre une carte <span class="v b">base du jeu</span>.</li>
+      <li>Tu reçois une première pierre à la fin de la campagne. Ensuite, elles tombent dans les cartes.</li>
+      <li>L'Atlas a son propre arbre de passifs, qui renforce les cartes. Le détail 1.0 viendra dans une prochaine version de ce guide.</li>
+    </ul>
+  </section>
+
+  <section id="m-new"><h2>Nouveautés 1.0 qui te concernent</h2>
+    <div class="card new"><div class="lbl">Infernaliste retravaillé</div><ul>
+      <li><b>Vassal de K'Tash</b> (nouveau) : le Mage démoniaque.</li>
+      <li><b>Meute fidèle</b> (nouveau) : +2 Molosses infernaux. Le Molosse n'est plus un compagnon et reçoit une commande.</li>
+      <li><b>Pacte infernal</b> (nouveau) : un choix entre trois pactes (Beidat, Ghorr, K'Tash).</li>
+      <li>Regard, Volonté et Main de Beidat réservent 33 % de la vie au lieu de 25 %.</li>
+      <li>Supprimés : Porteur de flamme, Immolation ricanante, Corps bouillonnant.</li>
+    </ul></div>
+    <div class="card new"><div class="lbl">Le reste</div><ul>
+      <li><b>6 emplacements de charmes</b>, <b>récapitulatif de mort</b>, nouvel affaiblissement <b>Decay</b>.</li>
+      <li>Nouveaux keystones, dont <b>Embrace the Night</b> (plus d'Esprit du tout : à éviter pour toi) et <b>Talisman nécromantique</b> (les bonus de ton amulette passent à tes sbires).</li>
+      <li>63 emplacements de joyaux déplacés derrière des notables dans l'arbre.</li>
+      <li>Nouvelles classes : Duelliste (Chevalier, Maître d'armes) et Ombre (Assassin, Infiltrateur).</li>
+    </ul></div>
+    <div class="card warn"><div class="lbl">Pièges de débutant</div><ul>
+      <li>Garder un arc ou une épée « parce qu'il tape fort » : ton arme, c'est le sceptre.</li>
+      <li>Oublier de capturer les Gardes Vaal à Utzaal : sans eux, le build stagne.</li>
+      <li>Le combo Mur de flammes + gaz des Tireurs d'élite : selon un joueur, la 1.0 l'a cassé. Ce guide ne s'appuie pas dessus.</li>
+      <li>Ignorer les résistances : 75 % partout, toujours.</li>
+    </ul></div>
+  </section>
+  </div>
+</section>
+
+<!-- =================================== LEXIQUE =================================== -->
+<section class="panel" id="lex">
+  <div style="padding:14px 18px 30px">
+  <h2>Lexique français ↔ anglais</h2>
+  <p class="sub">Les guides sont souvent en anglais : voici la correspondance avec ton jeu en français.</p>
+  <dl class="lex">
+    <dt>Créature<i>Minion</i></dt><dd>Sbire. « Aptitudes de Créatures » = compétences de sbires.</dd>
+    <dt>Aptitude<i>Skill</i></dt><dd>Compétence. « Aptitude de sort » = sort.</dd>
+    <dt>Esprit<i>Spirit</i></dt><dd>Réserve qui fait vivre tes sbires permanents.</dd>
+    <dt>Réservation<i>Reservation</i></dt><dd>Part d'Esprit (ou de vie) bloquée tant qu'une compétence est active.</dd>
+    <dt>Réapparition<i>Revive</i></dt><dd>Retour automatique d'un sbire mort.</dd>
+    <dt>Présence<i>Presence</i></dt><dd>Zone autour de toi où tes bonus d'alliés s'appliquent.</dd>
+    <dt>Bouclier d'énergie (ÉS)<i>Energy Shield</i></dt><dd>Barre bleue qui absorbe les coups avant la vie et se recharge.</dd>
+    <dt>Gemme brute<i>Uncut gem</i></dt><dd>Gemme vierge : tu choisis la compétence.</dd>
+    <dt>Soutien<i>Support</i></dt><dd>Gemme qui modifie une compétence.</dd>
+    <dt>Notable<i>Notable</i></dt><dd>Gros nœud de l'arbre, avec un effet fort.</dd>
+    <dt>Keystone<i>Keystone</i></dt><dd>Très gros nœud qui change une règle du jeu.</dd>
+    <dt>Épreuve<i>Trial</i></dt><dd>Donjon qui donne des points d'ascendance.</dd>
+    <dt>Adjonction spectrale<i>Bind Spectre</i></dt><dd>Gemme qui transforme un monstre tué en spectre.</dd>
+    <dt>Garde Vaal<i>Vaal Guard</i></dt><dd>Le spectre visé, à Utzaal (acte 3).</dd>
+    <dt>Mage démoniaque<i>Demon Magus</i></dt><dd>Démon de Vassal de K'Tash qui lance tes sorts.</dd>
+    <dt>Pierre de passage<i>Waystone</i></dt><dd>Objet qui ouvre une carte en fin de jeu.</dd>
+  </dl>
+
+  <h2>Faire évoluer ce guide</h2>
+  <ul>
+    <li><b>Arbre :</b> le chemin vient du fichier <code>arbre/build.js</code> (une liste de numéros de nœuds par phase). Survole un nœud dans l'arbre : son numéro s'affiche en bas de l'infobulle.</li>
+    <li><b>Données :</b> l'arbre affiché vient de l'export officiel GGG (<code>arbre/data.json</code>, version 1.0.0). À la prochaine mise à jour du jeu, on retélécharge l'export et on relance <code>arbre/build_tree_data.py</code>.</li>
+  </ul>
+
+  <footer>
+    <h3>Sources (lues le 12/12/2026)</h3>
+    <ul>
+      <li><a href="https://github.com/grindinggear/poe2-skilltree-export">GGG — export officiel de l'arbre passif, version 1.0.0 (11/12)</a></li>
+      <li><a href="https://onlyfarm.ing/path-of-exile-2/builds/sorciere-minion-leveling?variante=niveau-1-21">OnlyFarm — Sorcière Minion Leveling (1.0, 08/12)</a></li>
+      <li><a href="https://www.poe-vault.com/poe2/witch/lich/minion-leveling-build">PoE Vault / Icy Veins — Minion Witch Leveling (1.0)</a></li>
+      <li><a href="https://maxroll.gg/poe2/resources/infernalist-ascendancy">Maxroll — Infernaliste (1.0, 10/12)</a> · <a href="https://maxroll.gg/poe2/resources/spirit-guide">Esprit (1.0)</a> · <a href="https://maxroll.gg/poe2/getting-started/trials-of-ascendancy">Épreuves (1.0)</a> · <a href="https://maxroll.gg/poe2/resources/currency-guide">Orbes (1.0)</a></li>
+      <li><a href="https://www.poe-vault.com/poe2/news/path-of-exile-2-1-0-patch-notes-every-class-and-ascendancy-buff-and-nerf">PoE Vault — notes 1.0 par classe</a> · <a href="https://frostyboost.com/blog/news/poe-2-1-0-patch-notes">Frostyboost — notes 1.0</a></li>
+      <li><a href="https://mobalytics.gg/poe-2/builds/p4wnyhof-minion-witch">Mobalytics — p4wnyhof (1.0, en cours)</a> · <a href="https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide">Maxroll — Minion Army Lich</a></li>
+      <li><a href="https://poe2db.tw/fr/Infernalist">poe2db (fr)</a> : noms français et icônes.</li>
+    </ul>
+    <p>Guide non testé en jeu. Les notes de patch officielles de GGG n'ont pas pu être lues directement : les valeurs 1.0 viennent de sites tiers, sauf l'arbre de passifs, qui vient des données officielles. Bandeau : image générée en local.</p>
+  </footer>
+  </div>
+</section>
+
+</div>
+
+<script src="arbre/tree-data.js"></script>
+<script src="arbre/build.js"></script>
+<script src="arbre/noms-fr.js"></script>
+<script src="arbre/tree-widget.js"></script>
+<script>
+const mem={};
+const store={
+  getItem:k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},
+  setItem:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}
+};
+// Onglets principaux
+const mains=[...document.querySelectorAll('nav.main button')];
+function showMain(id){
+  mains.forEach(b=>b.classList.toggle('on',b.dataset.p===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));
+  store.setItem('poe2-tab',id);
+}
+mains.forEach(b=>b.onclick=()=>{showMain(b.dataset.p);window.scrollTo({top:document.querySelector('nav.main').offsetTop})});
+// Sous-onglets
+document.querySelectorAll('.panel').forEach(panel=>{
+  const subs=[...panel.querySelectorAll('nav.subt button')];
+  if(!subs.length)return;
+  const show=s=>{
+    subs.forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+    panel.querySelectorAll('.sp').forEach(d=>d.classList.toggle('on',d.dataset.s===s));
+    store.setItem('poe2-sub-'+panel.id,s);
+  };
+  subs.forEach(b=>b.onclick=()=>show(b.dataset.s));
+  const saved=store.getItem('poe2-sub-'+panel.id); if(saved)show(saved);
+});
+showMain(store.getItem('poe2-tab')||'p1');
+// Arbres
+document.querySelectorAll('.tree').forEach(el=>TreeWidget(el,{phase:+el.dataset.phase,height:720}));
+// Listes à cocher
+document.querySelectorAll('ul.check').forEach(ul=>{
+  const k='poe2-'+ul.dataset.k, items=[...ul.querySelectorAll('li')];
+  let st=[]; try{st=JSON.parse(store.getItem(k)||'[]')}catch(e){}
+  items.forEach((li,i)=>{
+    const cb=li.querySelector('input');
+    cb.checked=!!st[i]; li.classList.toggle('done',cb.checked);
+    li.onclick=e=>{ if(e.target!==cb)cb.checked=!cb.checked; li.classList.toggle('done',cb.checked);
+      store.setItem(k,JSON.stringify(items.map(x=>x.querySelector('input').checked))); };
+  });
+});
+document.querySelectorAll('button.reset').forEach(b=>b.onclick=()=>{
+  const ul=document.querySelector(`ul.check[data-k="${b.dataset.reset}"]`);
+  ul.querySelectorAll('li').forEach(li=>{li.querySelector('input').checked=false;li.classList.remove('done')});
+  store.setItem('poe2-'+b.dataset.reset,'[]');
+});
+// Copie des filtres
+document.querySelectorAll('code.rx').forEach(c=>c.onclick=()=>{
+  const t=c.textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const r=document.createRange();r.selectNodeContents(c);getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')});
+  c.classList.add('done'); const o=c.textContent; c.textContent='Copié : '+o; setTimeout(()=>{c.textContent=o;c.classList.remove('done')},1400);
+});
+</script>
+</body>
+</html>
