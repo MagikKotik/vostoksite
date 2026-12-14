@@ -141,12 +141,18 @@ footer{color:var(--dim);font-size:.85rem}
 </style>
 <style id="tip-css">
 .gtip{border-bottom:1px dotted currentColor;cursor:help}
-#tipbox{position:fixed;z-index:99;max-width:min(380px,92vw);background:#0f0d0a;border:1px solid #6b5a3e;border-radius:6px;
+#tipbox{position:fixed;z-index:99;max-width:min(380px,calc(100vw - 16px));background:#0f0d0a;border:1px solid #6b5a3e;border-radius:6px;
  padding:10px 12px;box-shadow:0 6px 24px #000c;font-size:.9rem;line-height:1.4;color:var(--text);display:none;pointer-events:none}
 #tipbox .t{font-weight:600;color:#e8c98a;margin-bottom:2px}
 #tipbox .g{font-size:.78rem;color:var(--dim);margin-bottom:6px}
 #tipbox .d{white-space:pre-line}
 #tipbox .s{font-size:.72rem;color:var(--dim);margin-top:6px}
+@media (max-width:640px){
+ nav.subt{overflow-x:auto;scrollbar-width:none}nav.subt::-webkit-scrollbar{display:none}
+ nav.subt button{flex:none;white-space:nowrap;padding:6px 10px}
+ nav.main button{font-size:.8rem;padding:10px 2px 8px}nav.main button small{font-size:.62rem}
+ .keys{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
@@ -797,8 +803,8 @@ const show=el=>{const g=G[el.dataset.gem];cur=el;
  box.querySelector('.d').textContent=g.desc||'';
  box.querySelector('.s').textContent=g.lang==='en'?'Texte du jeu (anglais), source poe2db':'Texte du jeu, source poe2db';
  box.style.display='block';
- const r=el.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight;
- let x=Math.min(Math.max(8,r.left),innerWidth-w-8),y=r.bottom+6;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-6);
+ const vw=document.documentElement.clientWidth,r=el.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight;
+ let x=Math.min(Math.max(8,r.left),vw-w-8),y=r.bottom+6;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-6);
  box.style.left=x+'px';box.style.top=y+'px'};
 const hide=()=>{box.style.display='none';cur=null};
 document.addEventListener('mouseover',e=>{const t=e.target.closest('.gtip');if(t)show(t);else if(cur)hide()});
